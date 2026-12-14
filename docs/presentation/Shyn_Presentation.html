@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shyn — defence deck</title>
+<link rel="stylesheet" href="file:///home/claude/shyn/docs/presentation/build/style.css"></head><body><section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Shyn</h1><span class="mono">Exhibit 01 — Full Stack Development · Final project · Topic #6</span></header>
+  <div class="slide__left"><p style="font-size:38px;line-height:1.2">шың — peak. A platform for organizing hiking trips in the Almaty region, with automatic participant management.</p><ul><li>Author: Lia Xe (individual project)</li><li>Spring Boot 3 · React · PostgreSQL 16</li><li>github.com/angelinaivleva/shyn</li></ul></div>
+  <div class="slide__right"><img src="file:///home/claude/shyn/docs/screenshots/landing.png" alt=""></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 01 / 11</span></footer>
+</section>
+<section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Problem</h1><span class="mono">Exhibit 02 — Why</span></header>
+  <div class="slide__left"><ul><li>Hiking groups in Almaty organise trips in messenger chats</li><li>Seat limits are not enforced — trips get overbooked</li><li>No waitlist: when someone drops out, the organiser has to find a replacement by hand</li><li>Guides lose track of who is really coming</li></ul></div>
+  <div class="slide__right"><div class="caption-block"><span class="mono accent">Target users</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">Hiking guides and organisers</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">Individual hikers</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">Platform administrators</span></div></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 02 / 11</span></footer>
+</section>
+<section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Solution &amp; roles</h1><span class="mono">Exhibit 03 — What</span></header>
+  <div class="slide__left"><p style="font-size:38px;line-height:1.2">Guides publish trips with a fixed capacity. Hikers join. The system enforces capacity and runs the waitlist automatically.</p></div>
+  <div class="slide__right"><table class="tbl"><thead><tr><th>Role</th><th>Can do</th></tr></thead><tbody><tr><td class="mono" style="font-size:18px;color:#0B0B0B">HIKER</td><td>Browse, search, filter; join / leave; see own trips and waitlist position</td></tr><tr><td class="mono" style="font-size:18px;color:#0B0B0B">GUIDE</td><td>Everything a hiker can + create, edit, delete own trips; see participants</td></tr><tr><td class="mono" style="font-size:18px;color:#0B0B0B">ADMIN</td><td>Search users, change roles, block / unblock, delete any trip, statistics</td></tr></tbody></table></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 03 / 11</span></footer>
+</section>
+<section class="slide" style="grid-template-columns:4fr 8fr">
+  <header class="slide__head"><h1 class="display slide__title">Architecture</h1><span class="mono">Exhibit 04 — How it is built</span></header>
+  <div class="slide__left"><ul><li>Three tiers: React SPA → REST API → PostgreSQL</li><li>Middleware layer: request logging + JWT filter</li><li>Controllers only delegate; business rules live in services</li><li>Flyway migrations, DTO records, one error schema</li></ul></div>
+  <div class="slide__right"><img src="file:///home/claude/shyn/docs/presentation/architecture.png" alt=""></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 04 / 11</span></footer>
+</section>
+<section class="slide" style="grid-template-columns:4fr 8fr">
+  <header class="slide__head"><h1 class="display slide__title">ER model</h1><span class="mono">Exhibit 05 — Data</span></header>
+  <div class="slide__left"><ul><li>users 1—N trips (guide)</li><li>users N—M trips through registrations</li><li>UNIQUE(user_id, trip_id): one active registration per trip</li><li>Indexes: trips(start_date), trips(region), registrations(trip_id, status)</li></ul></div>
+  <div class="slide__right"><img src="file:///home/claude/shyn/docs/presentation/er.png" alt=""></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 05 / 11</span></footer>
+</section>
+<section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Technology</h1><span class="mono">Exhibit 06 — Choices</span></header>
+  <div class="slide__left"><p style="font-size:38px;line-height:1.2">Conventional, well-documented tools, so every part can be explained and defended.</p><ul><li>No Lombok: plain, explicit Java</li><li>DTOs are Java records; entities never leave the API</li><li>Everything configured through environment variables</li></ul></div>
+  <div class="slide__right"><table class="tbl"><thead><tr><th>Technology</th><th>Reason</th></tr></thead><tbody><tr><td class="mono" style="font-size:18px;color:#0B0B0B">Spring Boot 3 · Java 17</td><td>Mature, transactions + security built in</td></tr><tr><td class="mono" style="font-size:18px;color:#0B0B0B">Spring Security + JWT</td><td>Stateless API, easy for a SPA</td></tr><tr><td class="mono" style="font-size:18px;color:#0B0B0B">PostgreSQL 16 + Flyway</td><td>Row locks, constraints, versioned schema</td></tr><tr><td class="mono" style="font-size:18px;color:#0B0B0B">React + Vite + axios</td><td>Fast dev server, one API client</td></tr><tr><td class="mono" style="font-size:18px;color:#0B0B0B">@react-three/fiber · SVG</td><td>3D hero, generated trip artwork</td></tr><tr><td class="mono" style="font-size:18px;color:#0B0B0B">JUnit · Mockito · Vitest · Playwright</td><td>Unit, API and browser tests</td></tr></tbody></table></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 06 / 11</span></footer>
+</section>
+<section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Waitlist + locking</h1><span class="mono">Exhibit 07 — Key feature</span></header>
+  <div class="slide__left"><ul><li>join: lock trip row → count CONFIRMED → CONFIRMED or WAITLISTED (FIFO)</li><li>leave: CONFIRMED → CANCELLED, then promote the oldest WAITLISTED in the same transaction</li><li>Capacity below confirmed count → 409; capacity up → promotion</li><li>SELECT … FOR UPDATE (@Lock PESSIMISTIC_WRITE) — two users never get the last seat</li></ul></div>
+  <div class="slide__right"><pre style="font-family:'JetBrains Mono',monospace;font-size:24px;line-height:1.5;background:#0B0B0B;color:#F3F2EE;padding:36px">RegistrationService.join()
+  trip = tripRepository.findByIdForUpdate(id)
+  confirmed = count(trip, CONFIRMED)
+  status = confirmed &lt; capacity ? CONFIRMED : WAITLISTED
+
+RegistrationService.leave()
+  reg.status = CANCELLED
+  fillFreeSeats(trip)   // oldest WAITLISTED → CONFIRMED</pre></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 07 / 11</span></footer>
+</section>
+<section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Security</h1><span class="mono">Exhibit 08 — Protection</span></header>
+  <div class="slide__left"><ul><li>BCrypt password hashes; password ≥ 8 chars with a letter and a digit</li><li>JWT HS256, 24h, claims userId + role; secret ≥ 256 bits from env</li><li>User re-loaded on every request → blocked users are cut off at once</li><li>Registration always creates HIKER; only ADMIN promotes</li><li>Admin cannot block or demote self; last admin is protected</li><li>JSON 401 / 403 handlers, no stack traces, CORS from env</li></ul></div>
+  <div class="slide__right"><div class="caption-block"><span class="mono accent">Status codes</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">401 — no / invalid / expired token</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">403 — wrong role or not the owner</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">409 — business rule conflict</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">400 — validation, with fieldErrors</span></div></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 08 / 11</span></footer>
+</section>
+<section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Testing</h1><span class="mono">Exhibit 09 — Quality</span></header>
+  <div class="slide__left"><ul><li>Unit: rules R1-R9 with Mockito</li><li>API: CRUD, search, error schema, roles (401 / 403 / 409)</li><li>Concurrency: 8 threads, 1 seat → exactly 1 CONFIRMED</li><li>E2E: hiker logs in, searches, joins, sees My Expeditions</li></ul></div>
+  <div class="slide__right"><div class="caption-block"><span class="big">54/54</span><span class="mono">Backend tests · 7 classes</span></div><div class="caption-block"><span class="big">35/35</span><span class="mono">Frontend tests · 4 files</span></div><div class="caption-block"><span class="big">1/1</span><span class="mono">Playwright E2E journey</span></div></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 09 / 11</span></footer>
+</section>
+<section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Screens &amp; live demo</h1><span class="mono">Exhibit 10 — Demo</span></header>
+  <div class="slide__left"><ul><li>1 Register → 2 Login as hiker → 3 Role restrictions</li><li>4 Guide: create / edit / delete trip</li><li>5 Join a full trip → waitlist #</li><li>6 Leave → automatic promotion</li><li>7 Admin: block, role change, stats</li><li>8 Validation &amp; errors · 9 Swagger · 10 Git history</li></ul></div>
+  <div class="slide__right"><div class="shots"><img src="file:///home/claude/shyn/docs/screenshots/trips.png" alt=""><img src="file:///home/claude/shyn/docs/screenshots/trip-detail.png" alt=""><img src="file:///home/claude/shyn/docs/screenshots/guide-studio.png" alt=""><img src="file:///home/claude/shyn/docs/screenshots/admin.png" alt=""></div></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 10 / 11</span></footer>
+</section>
+<section class="slide" style="">
+  <header class="slide__head"><h1 class="display slide__title">Git, limits, future</h1><span class="mono">Exhibit 11 — Process &amp; next steps</span></header>
+  <div class="slide__left"><ul><li>Git: main + fix/integration + docs-and-tests, scoped commits (feat/fix/test/docs)</li><li>CI: GitHub Actions runs backend tests, frontend tests and build</li><li>Limits: no email notifications; no payments; images are generated, not uploaded</li><li>Future: email / Telegram notification on promotion, maps and GPX tracks, trip reviews, deployment to a cloud host</li></ul></div>
+  <div class="slide__right"><div class="caption-block"><span class="mono accent">Commit history</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">feat(auth) · feat(trips)</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">feat(registrations)</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">feat(ui) · feat(web)</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">fix(web) · test(backend)</span><span style="font-size:44px;font-family:Archivo;font-weight:700;font-stretch:112%;letter-spacing:-.02em">docs · build · chore</span></div></div>
+  <span class="mono vertical">43.0567 N / 76.9876 E</span>
+  <footer class="foot mono"><span>Shyn — шың · Lia Xe</span><span><span class="accent">■</span> 11 / 11</span></footer>
+</section></body></html>

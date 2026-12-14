@@ -13,7 +13,7 @@ if [ ! -x "$MAVEN_HOME/bin/mvn" ]; then
   mkdir -p "$WRAPPER_HOME"
   echo "Downloading $URL"
   TMP="$WRAPPER_HOME/$ZIP_NAME.part"
-  if command -v curl >/dev/null 2>&1; then curl -fsSL -o "$TMP" "$URL"; else wget -q -O "$TMP" "$URL"; fi
+  if command -v curl >/dev/null 2>&1; then curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o "$TMP" "$URL"; else wget -q --tries=5 --waitretry=5 -O "$TMP" "$URL"; fi
   (cd "$WRAPPER_HOME" && unzip -q -o "$TMP" && rm -f "$TMP")
 fi
 exec "$MAVEN_HOME/bin/mvn" -f "$BASEDIR/pom.xml" "$@"

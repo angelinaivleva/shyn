@@ -1,0 +1,6 @@
+# Fallback when neither Docker nor PostgreSQL is available: file-based H2 in PostgreSQL mode.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/shyn;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""

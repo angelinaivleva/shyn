@@ -1,0 +1,19 @@
+#!/bin/sh
+# Minimal Maven Wrapper (script-only): downloads the Maven version pinned in
+# .mvn/wrapper/maven-wrapper.properties into ~/.m2/wrapper and runs it.
+set -e
+BASEDIR=$(cd "$(dirname "$0")" && pwd)
+PROPS="$BASEDIR/.mvn/wrapper/maven-wrapper.properties"
+URL=$(grep '^distributionUrl=' "$PROPS" | cut -d= -f2-)
+ZIP_NAME=$(basename "$URL")
+DIST_NAME=${ZIP_NAME%-bin.zip}
+WRAPPER_HOME="${MAVEN_USER_HOME:-$HOME/.m2}/wrapper/dists"
+MAVEN_HOME="$WRAPPER_HOME/$DIST_NAME"
+if [ ! -x "$MAVEN_HOME/bin/mvn" ]; then
+  mkdir -p "$WRAPPER_HOME"
+  echo "Downloading $URL"
+  TMP="$WRAPPER_HOME/$ZIP_NAME.part"
+  if command -v curl >/dev/null 2>&1; then curl -fsSL -o "$TMP" "$URL"; else wget -q -O "$TMP" "$URL"; fi
+  (cd "$WRAPPER_HOME" && unzip -q -o "$TMP" && rm -f "$TMP")
+fi
+exec "$MAVEN_HOME/bin/mvn" -f "$BASEDIR/pom.xml" "$@"

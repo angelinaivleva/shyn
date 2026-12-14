@@ -50,6 +50,7 @@ The design idea is "**the mountain as an exhibition**": a gallery-style white / 
 | F6 | Automatic waitlist (FIFO) and automatic promotion when a seat becomes free. |
 | F7 | Participant list (confirmed, then waitlist in order) for the trip's guide and for admins. |
 | F8 | Admin panel: list/search users, change roles, block/unblock users, platform statistics. |
+| F9 | Interface in three languages: English, Russian and Kazakh (EN / RU / KZ switcher in the header; the choice is saved in the browser). |
 
 ### 4.2 Non-functional requirements
 

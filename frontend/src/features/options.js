@@ -15,7 +15,6 @@ export const SORT_OPTIONS = [
   { value: 'title_asc', label: 'Title — A to Z' },
 ];
 
-/** Translated option lists. Values stay identical to the English arrays above. */
 export const regionOptions = (t) => [
   { value: '', label: t('trips.allRegions') },
   ...REGIONS.map((r) => ({ value: r, label: t(`trips.region.${r}`) })),

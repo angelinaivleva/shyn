@@ -1,10 +1,3 @@
-// Builds the Shyn defence deck from slides.mjs:
-//   docs/presentation/architecture.png, er.png   (diagram images)
-//   docs/presentation/Shyn_Presentation.html/.pdf (16:9, via Playwright)
-//   docs/presentation/Shyn_Presentation.pptx      (pptxgenjs, speaker notes on every slide)
-//   docs/PRESENTATION_SCRIPT.md
-// Usage: cd docs/presentation/build && npm install && node build.mjs
-// Playwright is taken from frontend/node_modules; set CHROME_PATH to use a system Chrome.
 import { writeFileSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -46,13 +39,11 @@ async function main() {
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const page = await browser.newPage({ viewport: { width: 1700, height: 1200 }, deviceScaleFactor: 1.5 });
 
-  // 1. Diagrams as images.
   await page.goto(pathToFileURL(resolve(here, 'diagrams.html')).href);
   await page.evaluate(() => document.fonts.ready);
   await page.locator('#architecture').screenshot({ path: resolve(out, 'architecture.png') });
   await page.locator('#er').screenshot({ path: resolve(out, 'er.png') });
 
-  // 2. HTML deck + PDF.
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shyn — defence deck</title>
 <link rel="stylesheet" href="${pathToFileURL(resolve(here, 'style.css'))}"></head><body>${slides.map(slideHtml).join('\n')}</body></html>`;
   writeFileSync(resolve(out, 'Shyn_Presentation.html'), html);
@@ -60,15 +51,14 @@ async function main() {
   await deck.goto(pathToFileURL(resolve(out, 'Shyn_Presentation.html')).href, { waitUntil: 'load' });
   await deck.evaluate(() => document.fonts.ready);
   await deck.pdf({ path: resolve(out, 'Shyn_Presentation.pdf'), width: '1920px', height: '1080px', printBackground: true });
-  // Slide previews (also used to check the layout).
+
   for (let i = 0; i < slides.length; i += 1) {
     await deck.locator('.slide').nth(i).screenshot({ path: resolve(here, `preview-${slides[i].no}.png`) });
   }
   await browser.close();
 
-  // 3. PPTX with native text and speaker notes.
   const pptx = new pptxgen();
-  pptx.layout = 'LAYOUT_WIDE'; // 13.33 x 7.5 in
+  pptx.layout = 'LAYOUT_WIDE';
   pptx.author = 'Lia Xe';
   pptx.title = 'Shyn — Full Stack final project';
   const INK = '0B0B0B', STONE = '8C8B86', ACCENT = 'FF4A1C', PAPER = 'F3F2EE', HAIR = 'D8D6D0';
@@ -115,7 +105,6 @@ async function main() {
   }
   await pptx.writeFile({ fileName: resolve(out, 'Shyn_Presentation.pptx') });
 
-  // 4. Speaking script.
   const md = ['# Shyn — presentation script', '',
     `Deck: docs/presentation/Shyn_Presentation.pptx / .pdf · ${slides.length} slides · about 40 seconds per slide (6-8 minutes).`,
     `Test numbers used: backend ${TESTS.backend.passed}/${TESTS.backend.total}, frontend ${TESTS.frontend.passed}/${TESTS.frontend.total}, E2E ${TESTS.e2e.passed}/${TESTS.e2e.total}.`, '',

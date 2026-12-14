@@ -1,8 +1,3 @@
-// Captures documentation screenshots into docs/screenshots/.
-// Prerequisites: backend on :8080 with seed data, Vite dev server on :5173,
-// and Playwright installed in frontend/ (`cd frontend && npm ci && npx playwright install chromium`).
-// Usage: node scripts/screenshots.mjs        (optionally CHROME_PATH=/usr/bin/google-chrome)
-// Read-only: it logs in and navigates, but does not join/leave/create anything.
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -16,7 +11,7 @@ const APP = process.env.E2E_BASE_URL || 'http://localhost:5173';
 const API = process.env.E2E_API_URL || 'http://localhost:8080';
 const OUT = path.join(root, 'docs', 'screenshots');
 const PASSWORD = 'Test1234!';
-const TOKEN_KEY = 'shyn.token'; // see frontend/src/api/session.js
+const TOKEN_KEY = 'shyn.token';
 
 mkdirSync(OUT, { recursive: true });
 
@@ -51,11 +46,10 @@ async function newPage({ email, viewport = { width: 1440, height: 900 }, mobile 
 async function settle(page) {
   await page.waitForLoadState('networkidle');
   await page.locator('[role="status"][aria-label^="Loading"], .loader').first().waitFor({ state: 'detached', timeout: 10000 }).catch(() => {});
-  await page.waitForTimeout(1200); // let reveal animations finish
+  await page.waitForTimeout(1200);
 }
 
 async function shot(page, name) {
-  // Park the pointer (the app draws a custom cursor dot) and drop focus rings.
   const vp = page.viewportSize();
   await page.mouse.move(vp.width - 4, vp.height - 4);
   await page.evaluate(() => document.activeElement?.blur?.());
@@ -81,7 +75,6 @@ const kolsai = await findTripId('Kolsai Lakes');
 await capture('landing.png', '/');
 await capture('trips.png', '/trips');
 await capture('trip-detail.png', `/trips/${kolsai}`, { email: 'hiker@shyn.kz' }, async (page) => {
-  // Skip past the hero art to the stats + participation panel.
   await page.evaluate(() => {
     const el = document.querySelector('.detail-grid');
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 120);

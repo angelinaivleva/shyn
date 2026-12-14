@@ -1,4 +1,3 @@
-/* Shyn design tokens — "The mountain as an exhibition" */
 :root {
   --c-paper: #F3F2EE;
   --c-ink: #0B0B0B;
@@ -9,7 +8,7 @@
   --c-accent: #FF4A1C;
   --c-white: #FFFFFF;
 
-  --f-display: 'Archivo Variable', 'Archivo', 'Inter Tight Variable', 'Inter Tight', 'Arial Narrow', Arial, sans-serif; /* Archivo has no Cyrillic: Inter Tight covers RU/KZ glyphs */
+  --f-display: 'Archivo Variable', 'Archivo', 'Inter Tight Variable', 'Inter Tight', 'Arial Narrow', Arial, sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --f-body: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
 

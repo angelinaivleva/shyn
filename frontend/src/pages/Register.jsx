@@ -23,7 +23,6 @@ export default function Register() {
   const onSubmit = async (e) => {
     e.preventDefault();
     setFormError('');
-    // Role is never sent: the server always assigns HIKER.
     const clean = {
       displayName: values.displayName.trim(),
       email: values.email.trim(),

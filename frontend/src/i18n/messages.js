@@ -1,4 +1,3 @@
-// Collects every namespace file into { en: { ns: {...} }, ru: {...}, kk: {...} }.
 import common from './locales/common.js';
 import layout from './locales/layout.js';
 import landing from './locales/landing.js';

@@ -1,4 +1,3 @@
-// "design" texts. Every key must exist in en, ru and kk.
 export default {
   en: {
     youreIn: "YOU'RE IN",

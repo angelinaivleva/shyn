@@ -1,4 +1,3 @@
-// "landing" texts. Every key must exist in en, ru and kk.
 export default {
   en: {
     srTitle: ' — hiking expeditions in the Almaty region',

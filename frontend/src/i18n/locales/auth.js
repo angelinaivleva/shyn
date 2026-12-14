@@ -1,4 +1,3 @@
-// "auth" texts. Every key must exist in en, ru and kk.
 export default {
   en: {
     loginTitle: 'Log in',

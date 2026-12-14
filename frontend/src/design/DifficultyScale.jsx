@@ -1,7 +1,6 @@
 import { useI18n } from '../i18n/index.jsx';
 import React from 'react';
 
-
 export function DifficultyScale({ value = 0, max = 5, showLabel = true }) {
   const { t } = useI18n();
   const v = Math.max(0, Math.min(max, Math.round(Number(value) || 0)));

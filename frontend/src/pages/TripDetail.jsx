@@ -36,7 +36,7 @@ export default function TripDetail() {
     [id, user?.id]
   );
   const [busy, setBusy] = useState(false);
-  const [confirm, setConfirm] = useState(null); // 'leave' | 'delete'
+  const [confirm, setConfirm] = useState(null);
 
   useTitle(trip ? trip.title : t('detail.docTitle'));
 

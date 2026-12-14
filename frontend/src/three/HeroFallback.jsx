@@ -1,6 +1,5 @@
 import React from 'react';
 
-/** Static low-poly SVG mountain; used for reduced motion / no WebGL / Suspense fallback. No three.js import. */
 export function HeroFallback({ label = 'Low-poly mountain sculpture on a gallery plinth' }) {
   return (
     <svg viewBox="0 0 600 440" role="img" aria-label={label} className="hero-fallback" preserveAspectRatio="xMidYMid meet" style={{ width: '100%', height: '100%' }}>

@@ -26,8 +26,6 @@ function useMountainGeometry(seed = 7) {
     const cone = new THREE.ConeGeometry(1.6, 2.2, 9, 5, false);
     cone.deleteAttribute('normal');
     cone.deleteAttribute('uv');
-    // Merge the duplicated seam vertices first, so every displaced vertex is shared by all its faces
-    // (otherwise neighbouring faces drift apart and holes appear).
     const geo = mergeVertices(cone, 1e-4);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i += 1) {
@@ -76,7 +74,6 @@ function Mountain() {
       <mesh geometry={side} position={[-1.05, -0.6, -0.3]} scale={[0.5, 0.45, 0.5]} rotation={[0, 1.3, 0]}>
         <meshStandardMaterial color="#8c8b86" roughness={1} metalness={0} flatShading side={THREE.DoubleSide} />
       </mesh>
-      {/* plinth */}
       <mesh position={[0, -1.32, 0]}>
         <cylinderGeometry args={[2.4, 2.4, 0.12, 48]} />
         <meshStandardMaterial color="#0B0B0B" roughness={1} />

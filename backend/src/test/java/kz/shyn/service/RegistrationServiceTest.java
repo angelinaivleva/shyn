@@ -136,7 +136,6 @@ class RegistrationServiceTest {
                 NOW.plusSeconds(10));
         when(tripRepository.findByIdForUpdate(TRIP_ID)).thenReturn(Optional.of(trip));
         when(registrationRepository.findByUserIdAndTripId(HIKER_ID, TRIP_ID)).thenReturn(Optional.of(mine));
-        // after cancel: 1 confirmed of 2 seats; after promotion: 2
         when(registrationRepository.countByTripIdAndStatus(TRIP_ID, RegistrationStatus.CONFIRMED)).thenReturn(1L);
         when(registrationRepository.findFirstByTripIdAndStatusOrderByCreatedAtAscIdAsc(TRIP_ID, RegistrationStatus.WAITLISTED))
                 .thenReturn(Optional.of(waiting));

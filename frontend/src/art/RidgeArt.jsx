@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 
-/** Deterministic PRNG (mulberry32). */
 export function rng(seed) {
   let a = (Number(seed) || 0) * 2654435761 >>> 0;
   return function next() {
@@ -30,10 +29,6 @@ const W = 400;
 const H = 300;
 const r1 = (n) => Math.round(n * 10) / 10;
 
-/**
- * Builds the layered ridge composition. Pure + deterministic: same input -> same output.
- * Returns { layers: [{d, fill}], marker: {x, y} }
- */
 export function buildRidges(profile = [], seed = 1) {
   const clean = (Array.isArray(profile) ? profile : []).map(Number).filter(Number.isFinite);
   const base = clean.length >= 2 ? clean : [1200, 1900, 2600, 2200, 3100, 2400, 1700];

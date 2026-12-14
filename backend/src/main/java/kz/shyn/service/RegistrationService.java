@@ -71,7 +71,6 @@ public class RegistrationService {
 
         Registration registration;
         if (existing != null) {
-            // UNIQUE(user_id, trip_id): a cancelled row is reused and re-enters the queue at the back.
             existing.setStatus(status);
             existing.setCreatedAt(timeService.now());
             registration = existing;

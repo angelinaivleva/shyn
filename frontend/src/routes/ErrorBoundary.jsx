@@ -13,7 +13,6 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch() {
-    // Intentionally silent: the fallback UI informs the user.
   }
 
   reset() {

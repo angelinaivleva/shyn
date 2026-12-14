@@ -6,6 +6,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 
 /**
  * Single source of "now". Timestamps are stored in UTC; calendar days (trip dates)
@@ -20,9 +21,13 @@ public class TimeService {
         this.clock = clock;
     }
 
-    /** @return current instant (UTC) */
+    /**
+     * @return current instant (UTC), truncated to microseconds because PostgreSQL and H2 store
+     * timestamps with microsecond precision; this keeps in-memory and stored values identical,
+     * which matters for the FIFO waitlist comparison.
+     */
     public Instant now() {
-        return clock.instant();
+        return clock.instant().truncatedTo(ChronoUnit.MICROS);
     }
 
     /** @return today's date in Almaty */

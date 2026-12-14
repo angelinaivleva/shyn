@@ -1,7 +1,5 @@
-// Client-side validation mirroring the server rules (CONTRACT §3 / §4).
 import { getLang, translate } from '../i18n';
 
-/** Translated validation message in the current language (English outside the provider). */
 const m = (key, vars) => translate(getLang(), `validation.${key}`, vars);
 
 export const REGIONS = ['Ile-Alatau', 'Talgar', 'Kolsai', 'Charyn', 'Medeu'];
@@ -10,7 +8,6 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const str = (v) => (v === undefined || v === null ? '' : String(v).trim());
 
-/** Today's date (YYYY-MM-DD) in Asia/Almaty. */
 export function almatyToday(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Almaty',
@@ -64,7 +61,6 @@ function numberRule(raw, { min, max, integer, required, label }) {
   return null;
 }
 
-/** Parses "1800, 2100" into [1800, 2100]; returns null if invalid. */
 export function parseProfile(text) {
   const v = str(text);
   if (!v) return [];

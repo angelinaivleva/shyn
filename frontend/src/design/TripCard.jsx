@@ -5,7 +5,6 @@ import { DifficultyScale } from './DifficultyScale.jsx';
 import { translate, useI18n } from '../i18n/index.jsx';
 import { exhibitNo, formatAltitude, formatDate, formatDistance } from './format.js';
 
-/** Translated display label for a region value; unknown regions are shown as-is. */
 export function regionName(region, t) {
   if (!region) return '';
   const key = `trips.region.${region}`;
@@ -15,7 +14,6 @@ export function regionName(region, t) {
 
 const enT = (key, vars) => translate('en', key, vars);
 
-/** Returns {text, muted} describing the trip's state for the current user. */
 export function tripStatus(trip = {}, t = enT) {
   if (trip.myStatus === 'CONFIRMED') return { text: t('design.youreIn'), muted: false };
   if (trip.myStatus === 'WAITLISTED') {

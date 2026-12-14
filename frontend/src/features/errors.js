@@ -2,7 +2,6 @@ import { getLang, translate } from '../i18n';
 
 const m = (key) => translate(getLang(), `validation.${key}`);
 
-/** Maps server fieldErrors [{field, message}] to {field: message}. */
 export function toFieldErrors(err) {
   const list = err?.response?.data?.fieldErrors;
   if (!Array.isArray(list)) return {};
@@ -12,7 +11,6 @@ export function toFieldErrors(err) {
   }, {});
 }
 
-/** Human-readable message for any API error. */
 export function errorMessage(err, fallback = m('errorGeneric')) {
   if (!err) return fallback;
   if (!err.response) {

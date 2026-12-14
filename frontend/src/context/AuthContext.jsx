@@ -21,7 +21,6 @@ export function AuthProvider({ children }) {
     applySession(null, null);
   }, [applySession]);
 
-  // Validate a persisted token once on load.
   useEffect(() => {
     let active = true;
     const stored = getToken();
@@ -45,7 +44,6 @@ export function AuthProvider({ children }) {
     };
   }, [applySession]);
 
-  // 401 from any authenticated call: log out and tell the user.
   useEffect(
     () =>
       onSessionExpired(() => {

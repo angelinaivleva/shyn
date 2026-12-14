@@ -1,8 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// The app (Vite dev server + Spring Boot backend with seeded data) must already be running.
-// Locally: `npx playwright install chromium`, then `npm run e2e`.
-// To use an already-installed Chrome instead: CHROME_PATH=/usr/bin/google-chrome npm run e2e
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 30_000,

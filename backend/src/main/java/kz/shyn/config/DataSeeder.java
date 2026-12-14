@@ -97,7 +97,6 @@ public class DataSeeder implements ApplicationRunner {
                 "Kim-Asar gorge entrance", "1500,1700,1900,2100,2300,2200",
                 "Pine forest gorge leading to Kok-Zhailau. Small group, slow pace, photography stops.");
 
-        // Full trips with waitlists: Big Almaty Peak (4 seats) and Kim-Asar (3 seats).
         seed(hiker, bigPeak, RegistrationStatus.CONFIRMED, 1);
         seed(timur, bigPeak, RegistrationStatus.CONFIRMED, 2);
         seed(madina, bigPeak, RegistrationStatus.CONFIRMED, 3);
@@ -107,7 +106,6 @@ public class DataSeeder implements ApplicationRunner {
         seed(madina, kimAsar, RegistrationStatus.CONFIRMED, 2);
         seed(yerlan, kimAsar, RegistrationStatus.CONFIRMED, 3);
         seed(guide, kimAsar, RegistrationStatus.WAITLISTED, 4);
-        // Ordinary registrations.
         seed(hiker, kolsai, RegistrationStatus.CONFIRMED, 1);
         seed(timur, kolsai, RegistrationStatus.CONFIRMED, 2);
         seed(madina, bigLake, RegistrationStatus.CONFIRMED, 1);

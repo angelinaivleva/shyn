@@ -94,7 +94,6 @@ class AdminApiTest extends ApiTestSupport {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.role").value("GUIDE"));
 
-        // role is re-read on each request, so the old token now has GUIDE rights
         mockMvc.perform(post("/api/trips").header("Authorization", bearer(hikerToken))
                         .contentType(MediaType.APPLICATION_JSON).content(json(tripBody("After promotion", 3, 5))))
                 .andExpect(status().isCreated());

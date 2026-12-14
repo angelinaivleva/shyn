@@ -44,7 +44,6 @@ class RegistrationApiTest extends ApiTestSupport {
                 .andExpect(jsonPath("$.status").value("WAITLISTED"))
                 .andExpect(jsonPath("$.waitlistPosition").value(1));
 
-        // duplicate join -> 409
         mockMvc.perform(post(joinUrl).header("Authorization", bearer(tokens[2])))
                 .andExpect(status().isConflict());
 
@@ -57,7 +56,6 @@ class RegistrationApiTest extends ApiTestSupport {
                 .andExpect(jsonPath("$[0].status").value("WAITLISTED"))
                 .andExpect(jsonPath("$[0].waitlistPosition").value(1));
 
-        // first leaves -> third is promoted
         mockMvc.perform(post("/api/trips/" + trip.getId() + "/leave").header("Authorization", bearer(tokens[0])))
                 .andExpect(status().isNoContent());
 
@@ -77,7 +75,6 @@ class RegistrationApiTest extends ApiTestSupport {
                 .andExpect(jsonPath("$[*].status", org.hamcrest.Matchers.everyItem(org.hamcrest.Matchers.is("CONFIRMED"))))
                 .andExpect(jsonPath("$[*].email", org.hamcrest.Matchers.containsInAnyOrder("h1@shyn.kz", "h2@shyn.kz")));
 
-        // leaving again -> 404
         mockMvc.perform(post("/api/trips/" + trip.getId() + "/leave").header("Authorization", bearer(tokens[0])))
                 .andExpect(status().isNotFound());
     }

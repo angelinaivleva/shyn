@@ -1,4 +1,3 @@
-// Tiny event emitter used by the API client to notify the auth layer.
 const listeners = new Set();
 
 export const TOKEN_KEY = 'shyn.token';
@@ -16,7 +15,6 @@ export function setToken(token) {
     if (token) localStorage.setItem(TOKEN_KEY, token);
     else localStorage.removeItem(TOKEN_KEY);
   } catch {
-    /* storage unavailable */
   }
 }
 

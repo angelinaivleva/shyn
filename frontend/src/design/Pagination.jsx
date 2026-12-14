@@ -11,7 +11,6 @@ function pageList(page, total) {
   return out;
 }
 
-/** 0-based page */
 export function Pagination({ page = 0, totalPages = 0, onChange }) {
   const { t } = useI18n();
   if (!totalPages || totalPages <= 1) return null;

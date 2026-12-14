@@ -1,4 +1,3 @@
-// "admin" texts. Every key must exist in en, ru and kk.
 export default {
   en: {
     pageTitle: 'Admin',

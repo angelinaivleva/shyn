@@ -11,7 +11,6 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Inter Ti
 .rule { border-top: 1px solid var(--ink); }
 .hair { border-top: 1px solid var(--hair); }
 
-/* ---- Deck: 16:9 slides at 1920x1080 ---- */
 @page { size: 1920px 1080px; margin: 0; }
 .slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; page-break-after: always; break-after: page; padding: 96px 120px 120px; display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: auto 1fr; column-gap: 96px; }
 .slide__head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 28px; border-bottom: 1px solid var(--ink); margin-bottom: 56px; }
@@ -32,7 +31,6 @@ html, body { background: var(--paper); color: var(--ink); font-family: 'Inter Ti
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .shots img { max-height: 330px; }
 
-/* ---- Diagrams ---- */
 .diagram { width: 1600px; padding: 48px; background: #fff; }
 .tier { display: grid; grid-template-columns: 220px 1fr; border-top: 1px solid var(--ink); padding: 22px 0; gap: 24px; align-items: center; }
 .tier:last-of-type { border-bottom: 1px solid var(--ink); }

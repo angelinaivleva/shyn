@@ -24,7 +24,6 @@ export default function Trips() {
 
   const [search, setSearch] = useState(q);
 
-  // Keep the input in sync when the URL changes externally (back/forward).
   useEffect(() => {
     setSearch(q);
   }, [q]);
@@ -41,13 +40,11 @@ export default function Trips() {
     setParams(next, { replace: true });
   };
 
-  // Debounce the free-text search by 300 ms.
   useEffect(() => {
     const trimmed = search.trim();
     if (trimmed === q) return undefined;
     const timer = setTimeout(() => update({ q: trimmed, page: 0 }), 300);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
 
   const { data, error, loading, reload } = useAsync(

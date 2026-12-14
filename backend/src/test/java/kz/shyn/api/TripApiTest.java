@@ -174,7 +174,6 @@ class TripApiTest extends ApiTestSupport {
                 .andExpect(jsonPath("$.status").value(409))
                 .andExpect(jsonPath("$.message", containsString("2 participants are already confirmed")));
 
-        // exactly the confirmed count is allowed
         mockMvc.perform(put("/api/trips/" + trip.getId()).header("Authorization", bearer(guideToken))
                         .contentType(MediaType.APPLICATION_JSON).content(json(tripBody("Exact", 5, 2))))
                 .andExpect(status().isOk())

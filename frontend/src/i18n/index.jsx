@@ -4,20 +4,14 @@ import { LANGUAGES, messages } from './messages.js';
 const STORAGE_KEY = 'shyn.lang';
 let currentLang = 'en';
 
-/** Current language code, for non-React helpers such as date formatting. */
 export function getLang() {
   return currentLang;
 }
 
-/** BCP-47 locale for Intl APIs (dates, numbers). */
 export function getLocale(lang = currentLang) {
   return (LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0]).locale;
 }
 
-/**
- * Looks up "namespace.key" in the given language, falling back to English and then to the key.
- * "{name}" placeholders are replaced from vars.
- */
 export function translate(lang, key, vars) {
   const [ns, ...rest] = key.split('.');
   const k = rest.join('.');
@@ -31,7 +25,6 @@ function initialLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && LANGUAGES.some((l) => l.code === saved)) return saved;
   } catch {
-    /* storage unavailable */
   }
   return 'en';
 }
@@ -54,7 +47,6 @@ export function I18nProvider({ children }) {
     try {
       localStorage.setItem(STORAGE_KEY, code);
     } catch {
-      /* storage unavailable */
     }
     currentLang = code;
     setLangState(code);
@@ -64,7 +56,6 @@ export function I18nProvider({ children }) {
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
-/** Hook: const { t, lang, setLang } = useI18n(); t('trips.title') */
 export function useI18n() {
   return useContext(I18nContext);
 }

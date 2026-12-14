@@ -3,10 +3,6 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { Loader, useToast } from '../design';
 import { useAuth } from '../context/AuthContext';
 
-/**
- * Guards nested routes. Anonymous users go to /login (with a return path);
- * authenticated users without one of `roles` are sent to /trips with a notice.
- */
 export default function ProtectedRoute({ roles, children }) {
   const { user, ready, isRole } = useAuth();
   const location = useLocation();

@@ -17,7 +17,6 @@ function normalise(items) {
     : { name: it.name ?? it.title ?? '', altitude: it.altitude ?? it.maxAltitudeM }));
 }
 
-/** items: [{name, altitude}] | [string] */
 export function Marquee({ items, label = 'Peaks on display' }) {
   const list = normalise(items);
   const track = (hidden) => (

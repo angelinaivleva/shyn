@@ -21,7 +21,5 @@ export { exhibitNo, formatAltitude, formatDate, formatDateTime, formatDistance, 
 export { RidgeArt, buildRidges } from '../art/RidgeArt.jsx';
 export { HeroFallback } from '../three/HeroFallback.jsx';
 
-/** Lazy 3D hero — wrap in <Suspense fallback={<HeroFallback />}>. Keeps three.js out of the main chunk. */
 export const LazyHero3D = React.lazy(() => import('../three/Hero3D.jsx'));
-/** Alias so `Hero3D` from the contract also works (lazy). */
 export const Hero3D = LazyHero3D;

@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: shyn-db
+    environment:
+      POSTGRES_DB: shyn
+      POSTGRES_USER: shyn
+      POSTGRES_PASSWORD: shyn
+    ports:
+      - "5433:5432"
+    volumes:
+      - shyn-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shyn -d shyn"]
+      interval: 5s
+      retries: 10
+volumes:
+  shyn-data:

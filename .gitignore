@@ -1,0 +1,12 @@
+.env
+node_modules/
+target/
+dist/
+*.log
+.DS_Store
+.idea/
+.vscode/
+frontend/test-results/
+frontend/playwright-report/
+backend/data/
+shyn-submission.zip

@@ -10,3 +10,5 @@ frontend/test-results/
 frontend/playwright-report/
 backend/data/
 shyn-submission.zip
+docs/presentation/build/node_modules/
+docs/presentation/build/preview-*.png

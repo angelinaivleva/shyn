@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Shyn diagrams</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<section class="diagram" id="architecture">
+  <p class="mono stone" style="margin-bottom:18px">Shyn — system architecture (three-tier)</p>
+  <div class="tier"><p class="mono">1 · Presentation</p>
+    <div class="boxes">
+      <div class="box">React SPA (Vite)<small>pages · routes · features</small></div><span class="arrow">→</span>
+      <div class="box">AuthContext<small>JWT in localStorage</small></div><span class="arrow">→</span>
+      <div class="box box--accent">api/client.js (axios)<small>Bearer header · 401 → logout</small></div>
+      <div class="box">Design system<small>design · art (SVG) · three (3D)</small></div>
+    </div></div>
+  <div class="tier"><p class="mono">2 · Application</p>
+    <div class="boxes">
+      <div class="box">RequestLoggingFilter<small>middleware</small></div><span class="arrow">→</span>
+      <div class="box box--accent">JwtAuthenticationFilter<small>middleware · HS256</small></div><span class="arrow">→</span>
+      <div class="box">SecurityConfig<small>role rules · CORS</small></div><span class="arrow">→</span>
+      <div class="box">Controllers<small>REST + @Valid DTOs</small></div><span class="arrow">→</span>
+      <div class="box box--ink">Services<small>rules R1-R9 · @Transactional</small></div><span class="arrow">→</span>
+      <div class="box">Repositories<small>Spring Data JPA · @Lock</small></div>
+      <div class="box">GlobalExceptionHandler<small>one error schema</small></div>
+    </div></div>
+  <div class="tier"><p class="mono">3 · Data</p>
+    <div class="boxes">
+      <div class="box box--ink">PostgreSQL 16<small>users · trips · registrations</small></div>
+      <div class="box">Flyway<small>V1 schema migration</small></div>
+      <div class="box">DataSeeder<small>idempotent demo data</small></div>
+      <div class="box">H2 (PostgreSQL mode)<small>tests · fallback profile</small></div>
+    </div></div>
+  <div class="tier"><p class="mono">Quality &amp; infra</p>
+    <div class="boxes">
+      <div class="box">JUnit 5 + Mockito<small>unit</small></div>
+      <div class="box">MockMvc + H2<small>API + concurrency</small></div>
+      <div class="box">Vitest + RTL<small>frontend</small></div>
+      <div class="box">Playwright<small>e2e + screenshots</small></div>
+      <div class="box">Docker Compose + Nginx<small>:8081 full stack</small></div>
+      <div class="box">GitHub Actions<small>CI</small></div>
+    </div></div>
+</section>
+
+<section class="diagram" id="er" style="margin-top:40px">
+  <p class="mono stone" style="margin-bottom:28px">Shyn — entity relationship model</p>
+  <div class="er">
+    <div class="entity"><h3>USERS</h3>
+      <div class="pk"><span>id</span><span>PK BIGINT</span></div>
+      <div><span>email</span><span>UNIQUE NOT NULL</span></div>
+      <div><span>password_hash</span><span>BCRYPT</span></div>
+      <div><span>display_name</span><span>NOT NULL</span></div>
+      <div><span>role</span><span>HIKER|GUIDE|ADMIN</span></div>
+      <div><span>blocked</span><span>BOOL DEFAULT F</span></div>
+      <div><span>created_at</span><span>TIMESTAMPTZ</span></div>
+    </div>
+    <div class="entity"><h3>REGISTRATIONS</h3>
+      <div class="pk"><span>id</span><span>PK BIGINT</span></div>
+      <div class="fk"><span>user_id</span><span>FK → USERS</span></div>
+      <div class="fk"><span>trip_id</span><span>FK → TRIPS CASCADE</span></div>
+      <div><span>status</span><span>CONFIRMED|WAITLISTED|CANCELLED</span></div>
+      <div><span>created_at</span><span>FIFO ORDER</span></div>
+      <div><span>(user_id, trip_id)</span><span>UNIQUE</span></div>
+      <div><span>idx (trip_id, status)</span><span>INDEX</span></div>
+    </div>
+    <div class="entity"><h3>TRIPS</h3>
+      <div class="pk"><span>id</span><span>PK BIGINT</span></div>
+      <div><span>title · region</span><span>NOT NULL · IDX</span></div>
+      <div><span>start_date</span><span>DATE · IDX</span></div>
+      <div><span>difficulty</span><span>CHECK 1-5</span></div>
+      <div><span>max_participants</span><span>CHECK &gt; 0</span></div>
+      <div><span>distance · gain · altitude</span><span>METRICS</span></div>
+      <div><span>elevation_profile</span><span>CSV INTS</span></div>
+      <div class="fk"><span>guide_id</span><span>FK → USERS</span></div>
+    </div>
+  </div>
+  <p class="mono stone" style="margin-top:28px">USERS 1 — N REGISTRATIONS N — 1 TRIPS · USERS (GUIDE) 1 — N TRIPS</p>
+</section>
+</body></html>

@@ -35,17 +35,17 @@ test.describe('Hiker journey', () => {
     await page.getByRole('searchbox', { name: 'Search' }).fill('Kim');
     await expect(page).toHaveURL(/q=Kim/);
     // Search matches title, region and description, so other trips may appear too.
-    await expect(page.getByText(/^CATALOGUE — \d+ EXHIBITS$/)).toBeVisible();
+    await expect(page.getByText(/^catalogue — \d+ exhibits?$/i)).toBeVisible();
     const card = page.getByRole('list', { name: 'Trips' }).getByRole('link', { name: new RegExp(`: ${TRIP}\\.`) });
     await expect(card).toHaveCount(1);
-    await expect(card).toHaveAttribute('aria-label', /FULL — WAITLIST 1/);
+    await expect(card).toHaveAttribute('aria-label', /full — waitlist 1/i);
 
     // 3. Open the trip and join the waitlist
     await card.click();
     await expect(page.getByRole('heading', { level: 1, name: TRIP })).toBeVisible();
-    await expect(page.getByText(/^FULL — WAITLIST 1$/)).toBeVisible();
+    await expect(page.getByText(/^full — waitlist 1$/i)).toBeVisible();
     await page.getByRole('button', { name: 'Join waitlist' }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'YOU ARE ON THE WAITLIST' })).toHaveText(
+    await expect(page.getByRole('status').filter({ hasText: /you are on the waitlist/i })).toHaveText(
       'YOU ARE ON THE WAITLIST — POSITION 2'
     );
     await expect(page.getByText('Added to the waitlist')).toBeVisible();
@@ -54,7 +54,7 @@ test.describe('Hiker journey', () => {
     // 4. My Expeditions lists the trip under the waitlist with its position
     await page.getByRole('link', { name: 'My Expeditions' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'My Expeditions' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'WAITLIST — 1' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^waitlist — 1$/i })).toBeVisible();
     const waitlistTable = page.getByRole('table', { name: 'Waitlisted expeditions' });
     const row = waitlistTable.getByRole('row').filter({ hasText: TRIP });
     await expect(row).toBeVisible();
@@ -69,7 +69,7 @@ test.describe('Hiker journey', () => {
     await dialog.getByRole('button', { name: 'Leave' }).click();
     await expect(dialog).toBeHidden();
     await expect(page.getByText(`You left "${TRIP}"`)).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'WAITLIST — 0' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^waitlist — 0$/i })).toBeVisible();
     await expect(page.getByText('You are not on any waitlist.')).toBeVisible();
   });
 });

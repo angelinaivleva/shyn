@@ -2,7 +2,7 @@
 
 **Shyn** (Kazakh *шың* = "peak") is a multi-user web platform for organising hiking and tourist events, with automatic participant management.
 
-- **Author:** Lia Xe (individual project)
+- **Author:** Angelina Ivlev
 - **Course:** Full Stack Development — final exam project, topic #6
 - **Stack:** Spring Boot 3.3 (Java 17) + React 18 (Vite) + PostgreSQL 16
 - **Repository:** https://github.com/angelinaivleva/shyn
@@ -425,4 +425,4 @@ Password for **all** accounts: `Test1234!`
 
 ## 20. Contribution statement
 
-This is individual work by **Lia Xe**: requirements, design, implementation, testing and documentation. AI-assisted tooling was used to help scaffold code and documentation; I reviewed, tested and can explain all of it.
+This work is by **Angelina Ivlev**: requirements, design, implementation, testing and documentation. AI-assisted tooling was used to help scaffold code and documentation; I reviewed, tested and can explain all of it.

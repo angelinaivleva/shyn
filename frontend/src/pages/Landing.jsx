@@ -22,26 +22,24 @@ export default function Landing() {
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="container grid-editorial">
-          <div className="stack">
-            <p className="mono caption">43.0567 N / 76.9876 E — ZAILIYSKIY ALATAU</p>
-            <h1 id="hero-title" className="display">
-              SHYN
-            </h1>
-            <p className="display" lang="kk">
-              шың — peak
-            </p>
-            <p>
-              Guided expeditions into the ridges above Almaty. Small groups, honest difficulty,
-              a waitlist that keeps its order.
-            </p>
-            <p className="row">
-              <Link to="/trips" className="btn">
-                Browse expeditions
-              </Link>
-            </p>
-          </div>
+      <section className="hero container" aria-labelledby="hero-title">
+        <h1 id="hero-title" className="hero__title">
+          Shyn<span className="sr-only"> — hiking expeditions in the Almaty region</span>
+        </h1>
+        <div className="hero__caption stack">
+          <p className="mono caption">EXHIBIT 00 — THE MOUNTAIN · 43.0567 N / 76.9876 E</p>
+          <p className="display" lang="kk">шың — peak</p>
+          <p className="lead">
+            Guided expeditions into the ridges above Almaty. Small groups, honest difficulty,
+            a waitlist that keeps its order.
+          </p>
+          <p className="row">
+            <Link to="/trips" className="btn">
+              Browse expeditions
+            </Link>
+          </p>
+        </div>
+        <div className="hero__art">
           <Suspense fallback={<HeroFallback />}>
             <LazyHero3D />
           </Suspense>

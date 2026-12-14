@@ -16,23 +16,27 @@ import { getStats, listUsers, updateUser } from '../api/admin';
 import { useAuth } from '../context/AuthContext';
 import useAsync from '../features/useAsync';
 import { errorMessage } from '../features/errors';
-import { ROLE_OPTIONS } from '../features/options';
 import useTitle from '../routes/useTitle';
+import { useI18n } from '../i18n';
 
 const STAT_LABELS = [
-  ['totalUsers', 'Users'],
-  ['hikers', 'Hikers'],
-  ['guides', 'Guides'],
-  ['admins', 'Admins'],
-  ['blockedUsers', 'Blocked'],
-  ['totalTrips', 'Trips'],
-  ['upcomingTrips', 'Upcoming'],
-  ['confirmedRegistrations', 'Confirmed seats'],
-  ['waitlistedRegistrations', 'Waitlisted'],
+  ['totalUsers', 'admin.statUsers'],
+  ['hikers', 'admin.statHikers'],
+  ['guides', 'admin.statGuides'],
+  ['admins', 'admin.statAdmins'],
+  ['blockedUsers', 'admin.statBlocked'],
+  ['totalTrips', 'admin.statTrips'],
+  ['upcomingTrips', 'admin.statUpcoming'],
+  ['confirmedRegistrations', 'admin.statConfirmed'],
+  ['waitlistedRegistrations', 'admin.statWaitlisted'],
 ];
 
+const ROLES = ['HIKER', 'GUIDE', 'ADMIN'];
+
 export default function Admin() {
-  useTitle('Admin');
+  const { t } = useI18n();
+  useTitle(t('admin.pageTitle'));
+  const roleOptions = ROLES.map((r) => ({ value: r, label: t(`admin.role_${r}`) }));
   const { user: me } = useAuth();
   const toast = useToast();
   const [search, setSearch] = useState('');
@@ -42,11 +46,11 @@ export default function Admin() {
   const [busyId, setBusyId] = useState(null);
 
   useEffect(() => {
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       setQ(search.trim());
       setPage(0);
     }, 300);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [search]);
 
   const stats = useAsync(() => getStats(), []);
@@ -77,22 +81,22 @@ export default function Admin() {
 
   return (
     <section className="container stack" aria-labelledby="admin-title">
-      <p className="mono caption">CONTROL ROOM</p>
+      <p className="mono caption">{t('admin.eyebrow')}</p>
       <h1 id="admin-title" className="page-title">
-        Admin
+        {t('admin.pageTitle')}
       </h1>
 
       <section aria-labelledby="stats-title" className="stack">
         <h2 id="stats-title" className="mono caption">
-          STATISTICS
+          {t('admin.statistics')}
         </h2>
-        {stats.loading && !stats.data && <Loader label="Loading statistics" />}
-        {stats.error && <ErrorState title="Could not load statistics" message={errorMessage(stats.error)} onRetry={stats.reload} />}
+        {stats.loading && !stats.data && <Loader label={t('admin.loadingStats')} />}
+        {stats.error && <ErrorState title={t('admin.statsError')} message={errorMessage(stats.error)} onRetry={stats.reload} />}
         {stats.data && !stats.error && (
           <dl className="stat-grid">
             {STAT_LABELS.map(([key, label]) => (
               <div key={key}>
-                <dt className="mono caption">{label}</dt>
+                <dt className="mono caption">{t(label)}</dt>
                 <dd className="big-number mono">{stats.data[key] ?? 0}</dd>
               </div>
             ))}
@@ -102,27 +106,27 @@ export default function Admin() {
 
       <section aria-labelledby="users-title" className="stack">
         <h2 id="users-title" className="mono caption">
-          USERS {users.data ? `— ${users.data.totalElements}` : ''}
+          {t('admin.usersHeading')} {users.data ? `— ${users.data.totalElements}` : ''}
         </h2>
         <div className="filters" role="search">
-          <Field label="Search users" name="q" type="search" placeholder="Email or name" value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Field label={t('admin.searchLabel')} name="q" type="search" placeholder={t('admin.searchPlaceholder')} value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
-        {users.loading && !users.data && <Loader label="Loading users" />}
-        {users.error && <ErrorState title="Could not load users" message={errorMessage(users.error)} onRetry={users.reload} />}
-        {!users.error && users.data && list.length === 0 && <EmptyState title="No users found" message="Try another search." />}
+        {users.loading && !users.data && <Loader label={t('admin.loadingUsers')} />}
+        {users.error && <ErrorState title={t('admin.usersError')} message={errorMessage(users.error)} onRetry={users.reload} />}
+        {!users.error && users.data && list.length === 0 && <EmptyState title={t('admin.noUsers')} message={t('admin.tryAnother')} />}
         {!users.error && list.length > 0 && (
           <div style={{ overflowX: 'auto' }}>
             <table className="table-editorial">
-              <caption className="sr-only">Users</caption>
+              <caption className="sr-only">{t('admin.tableCaption')}</caption>
               <thead>
                 <tr>
-                  <th scope="col">Name</th>
-                  <th scope="col">Email</th>
-                  <th scope="col">Role</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Joined</th>
+                  <th scope="col">{t('admin.colName')}</th>
+                  <th scope="col">{t('admin.colEmail')}</th>
+                  <th scope="col">{t('admin.colRole')}</th>
+                  <th scope="col">{t('admin.colStatus')}</th>
+                  <th scope="col">{t('admin.colJoined')}</th>
                   <th scope="col">
-                    <span className="sr-only">Actions</span>
+                    <span className="sr-only">{t('admin.colActions')}</span>
                   </th>
                 </tr>
               </thead>
@@ -132,27 +136,27 @@ export default function Admin() {
                   return (
                     <tr key={u.id}>
                       <td>
-                        {u.displayName} {self && <span className="mono caption">(you)</span>}
+                        {u.displayName} {self && <span className="mono caption">{t('admin.you')}</span>}
                       </td>
                       <td className="mono">{u.email}</td>
                       <td>
                         <div className="row">
                           <RoleBadge role={u.role} />
                           <Select
-                            label={`Role for ${u.displayName}`}
+                            label={t('admin.roleFor', { name: u.displayName })}
                             name={`role-${u.id}`}
                             value={u.role}
-                            options={ROLE_OPTIONS}
+                            options={roleOptions}
                             disabled={self || busyId === u.id}
                             onChange={(e) =>
                               e.target.value !== u.role &&
-                              patch(u, { role: e.target.value }, `${u.displayName} is now ${e.target.value}`)
+                              patch(u, { role: e.target.value }, t('admin.roleChanged', { name: u.displayName, role: t(`admin.role_${e.target.value}`) }))
                             }
                           />
                         </div>
                       </td>
                       <td>
-                        <span className="status-label">{u.blocked ? 'BLOCKED' : 'ACTIVE'}</span>
+                        <span className="status-label">{u.blocked ? t('admin.blocked') : t('admin.active')}</span>
                       </td>
                       <td className="mono">{formatDate(u.createdAt)}</td>
                       <td>
@@ -160,9 +164,9 @@ export default function Admin() {
                           variant={u.blocked ? 'ghost' : 'danger'}
                           disabled={self || busyId === u.id}
                           onClick={() => setTarget(u)}
-                          aria-label={`${u.blocked ? 'Unblock' : 'Block'} ${u.displayName}`}
+                          aria-label={t(u.blocked ? 'admin.unblockAria' : 'admin.blockAria', { name: u.displayName })}
                         >
-                          {u.blocked ? 'Unblock' : 'Block'}
+                          {u.blocked ? t('admin.unblock') : t('admin.block')}
                         </Button>
                       </td>
                     </tr>
@@ -179,18 +183,16 @@ export default function Admin() {
 
       <ConfirmDialog
         open={!!target}
-        title={target?.blocked ? 'Unblock this user?' : 'Block this user?'}
+        title={target?.blocked ? t('admin.unblockTitle') : t('admin.blockTitle')}
         message={
           target
-            ? target.blocked
-              ? `${target.displayName} will be able to log in again.`
-              : `${target.displayName} will be logged out and unable to log in.`
+            ? t(target.blocked ? 'admin.unblockMessage' : 'admin.blockMessage', { name: target.displayName })
             : ''
         }
-        confirmLabel={target?.blocked ? 'Unblock' : 'Block'}
+        confirmLabel={target?.blocked ? t('admin.unblock') : t('admin.block')}
         busy={busyId === target?.id}
         onConfirm={() =>
-          patch(target, { blocked: !target.blocked }, `${target.displayName} ${target.blocked ? 'unblocked' : 'blocked'}`)
+          patch(target, { blocked: !target.blocked }, t(target.blocked ? 'admin.unblockedToast' : 'admin.blockedToast', { name: target.displayName }))
         }
         onCancel={() => setTarget(null)}
       />

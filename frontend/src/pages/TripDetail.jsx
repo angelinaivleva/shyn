@@ -99,7 +99,7 @@ export default function TripDetail() {
         {trip.title}
       </h1>
 
-      <RidgeArt profile={profile} seed={trip.id} title={`Ridge study for ${trip.title}`} />
+      <RidgeArt profile={profile} seed={trip.id} title={trip.title} />
 
       <div className="detail-grid">
         <div className="stack">

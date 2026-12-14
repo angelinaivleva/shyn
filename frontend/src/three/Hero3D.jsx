@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Edges } from '@react-three/drei';
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { HeroFallback } from './HeroFallback.jsx';
 import { rng } from '../art/RidgeArt.jsx';
 
@@ -22,25 +23,25 @@ function prefersReducedMotion() {
 function useMountainGeometry(seed = 7) {
   return useMemo(() => {
     const rand = rng(seed);
-    const geo = new THREE.ConeGeometry(1.6, 2.2, 9, 5, false);
+    const cone = new THREE.ConeGeometry(1.6, 2.2, 9, 5, false);
+    cone.deleteAttribute('normal');
+    cone.deleteAttribute('uv');
+    // Merge the duplicated seam vertices first, so every displaced vertex is shared by all its faces
+    // (otherwise neighbouring faces drift apart and holes appear).
+    const geo = mergeVertices(cone, 1e-4);
     const pos = geo.attributes.position;
-    const v = new THREE.Vector3();
-    // Displace shared vertices consistently (cone has duplicated seam vertices) via a position-keyed cache.
-    const cache = new Map();
     for (let i = 0; i < pos.count; i += 1) {
-      v.fromBufferAttribute(pos, i);
-      const key = `${v.x.toFixed(3)}|${v.y.toFixed(3)}|${v.z.toFixed(3)}`;
-      let off = cache.get(key);
-      if (!off) {
-        const isApex = v.y > 1.09;
-        const isBase = v.y < -1.09;
-        const k = isApex ? 0 : isBase ? 0.12 : 0.28;
-        off = [(rand() - 0.5) * k, isBase ? 0 : (rand() - 0.5) * k * 0.9, (rand() - 0.5) * k];
-        cache.set(key, off);
-      }
-      pos.setXYZ(i, v.x + off[0], v.y + off[1], v.z + off[2]);
+      const y = pos.getY(i);
+      const isApex = y > 1.09;
+      const isBase = y < -1.09;
+      const k = isApex ? 0 : isBase ? 0.1 : 0.22;
+      pos.setXYZ(
+        i,
+        pos.getX(i) + (rand() - 0.5) * k,
+        y + (isBase ? 0 : (rand() - 0.5) * k * 0.8),
+        pos.getZ(i) + (rand() - 0.5) * k,
+      );
     }
-    geo.computeVertexNormals();
     const flat = geo.toNonIndexed();
     flat.computeVertexNormals();
     return flat;
@@ -64,19 +65,19 @@ function Mountain() {
   });
   return (
     <group ref={group} position={[0, -0.25, 0]}>
-      <mesh geometry={main} castShadow receiveShadow>
-        <meshStandardMaterial color="#d9d7d0" roughness={1} metalness={0} flatShading />
+      <mesh geometry={main}>
+        <meshStandardMaterial color="#d9d7d0" roughness={1} metalness={0} flatShading side={THREE.DoubleSide} />
         <Edges threshold={20} color="#0B0B0B" />
       </mesh>
-      <mesh geometry={side} position={[1.15, -0.45, 0.35]} scale={[0.62, 0.6, 0.62]} castShadow>
-        <meshStandardMaterial color="#bdbbb4" roughness={1} metalness={0} flatShading />
+      <mesh geometry={side} position={[1.15, -0.45, 0.35]} scale={[0.62, 0.6, 0.62]}>
+        <meshStandardMaterial color="#bdbbb4" roughness={1} metalness={0} flatShading side={THREE.DoubleSide} />
         <Edges threshold={20} color="#0B0B0B" />
       </mesh>
-      <mesh geometry={side} position={[-1.05, -0.6, -0.3]} scale={[0.5, 0.45, 0.5]} rotation={[0, 1.3, 0]} castShadow>
-        <meshStandardMaterial color="#8c8b86" roughness={1} metalness={0} flatShading />
+      <mesh geometry={side} position={[-1.05, -0.6, -0.3]} scale={[0.5, 0.45, 0.5]} rotation={[0, 1.3, 0]}>
+        <meshStandardMaterial color="#8c8b86" roughness={1} metalness={0} flatShading side={THREE.DoubleSide} />
       </mesh>
       {/* plinth */}
-      <mesh position={[0, -1.32, 0]} receiveShadow>
+      <mesh position={[0, -1.32, 0]}>
         <cylinderGeometry args={[2.4, 2.4, 0.12, 48]} />
         <meshStandardMaterial color="#0B0B0B" roughness={1} />
       </mesh>
@@ -95,7 +96,6 @@ export default function Hero3D({ label = 'Slowly rotating low-poly mountain scul
   return (
     <div className="hero-canvas" role="img" aria-label={label}>
       <Canvas
-        shadows
         dpr={[1, 1.75]}
         camera={{ position: [0, 0.6, 6.2], fov: 32 }}
         gl={{ antialias: true, alpha: true }}
@@ -103,7 +103,7 @@ export default function Hero3D({ label = 'Slowly rotating low-poly mountain scul
         aria-hidden="true"
       >
         <ambientLight intensity={0.55} />
-        <directionalLight position={[4, 6, 3]} intensity={2.1} castShadow shadow-mapSize={[1024, 1024]} />
+        <directionalLight position={[4, 6, 3]} intensity={2.1} />
         <directionalLight position={[-5, 2, -3]} intensity={0.5} />
         <hemisphereLight args={['#ffffff', '#8c8b86', 0.35]} />
         <Mountain />

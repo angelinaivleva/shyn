@@ -1,7 +1,7 @@
 // Single source for the deck: used for the HTML/PDF, the PPTX and PRESENTATION_SCRIPT.md.
 export const TESTS = {
   backend: { passed: 54, total: 54, classes: 7 },
-  frontend: { passed: 35, total: 35, files: 4 },
+  frontend: { passed: 39, total: 39, files: 5 },
   e2e: { passed: 1, total: 1 },
 };
 

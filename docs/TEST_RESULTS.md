@@ -1,7 +1,7 @@
 # Shyn — Test Results
 
 **Date:** 2026-12-14
-**Result:** all suites green — **90 tests, 0 failures** (54 backend + 35 frontend unit + 1 end-to-end)
+**Result:** all suites green — **94 tests, 0 failures** (54 backend + 39 frontend unit + 1 end-to-end)
 
 ## Environment
 
@@ -46,7 +46,8 @@ Command: `cd frontend && npx vitest run`
 | `src/pages/Register.test.jsx` | 7 | 7 | 0 |
 | `src/design/TripCard.test.jsx` | 7 | 7 | 0 |
 | `src/design/Field.test.jsx` | 3 | 3 | 0 |
-| **Total (4 files)** | **35** | **35** | **0** |
+| `src/i18n/i18n.test.jsx` (EN / RU / KZ dictionaries) | 4 | 4 | 0 |
+| **Total (5 files)** | **39** | **39** | **0** |
 
 Coverage: client-side validation rules (login, register, trip form), Register/Login form behaviour
 (field errors, submit), TripCard states (confirmed, waitlist position, full, past, seats left, link),
@@ -72,6 +73,6 @@ it was run twice in a row, green both times (~6 s).
 | Suite | Files / classes | Tests | Passed | Failed |
 |---|---:|---:|---:|---:|
 | Backend (JUnit) | 7 | 54 | 54 | 0 |
-| Frontend unit (Vitest) | 4 | 35 | 35 | 0 |
+| Frontend unit (Vitest) | 5 | 39 | 39 | 0 |
 | E2E (Playwright) | 1 | 1 | 1 | 0 |
-| **Total** | **12** | **90** | **90** | **0** |
+| **Total** | **13** | **94** | **94** | **0** |

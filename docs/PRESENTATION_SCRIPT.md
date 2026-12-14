@@ -1,7 +1,7 @@
 # Shyn — presentation script
 
 Deck: docs/presentation/Shyn_Presentation.pptx / .pdf · 11 slides · about 40 seconds per slide (6-8 minutes).
-Test numbers used: backend 54/54, frontend 35/35, E2E 1/1.
+Test numbers used: backend 54/54, frontend 39/39, E2E 1/1.
 
 ## Slide 01 — Shyn
 
@@ -37,7 +37,7 @@ For security: passwords are hashed with BCrypt and must contain a letter and a d
 
 ## Slide 09 — Testing
 
-Testing. On the backend I have 54 tests in 7 classes, all passing. Unit tests with Mockito cover every domain rule from R1 to R9. Integration tests with MockMvc and H2 check CRUD, search and pagination, the error format, and the role restrictions. One test starts eight threads that try to join a trip with one seat, and exactly one is confirmed. On the frontend I have 35 Vitest tests for validation and components, and a Playwright end-to-end test of the hiker journey.
+Testing. On the backend I have 54 tests in 7 classes, all passing. Unit tests with Mockito cover every domain rule from R1 to R9. Integration tests with MockMvc and H2 check CRUD, search and pagination, the error format, and the role restrictions. One test starts eight threads that try to join a trip with one seat, and exactly one is confirmed. On the frontend I have 39 Vitest tests for validation and components, and a Playwright end-to-end test of the hiker journey.
 
 ## Slide 10 — Screens & live demo
 

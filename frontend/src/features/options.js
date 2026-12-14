@@ -15,6 +15,27 @@ export const SORT_OPTIONS = [
   { value: 'title_asc', label: 'Title — A to Z' },
 ];
 
+/** Translated option lists. Values stay identical to the English arrays above. */
+export const regionOptions = (t) => [
+  { value: '', label: t('trips.allRegions') },
+  ...REGIONS.map((r) => ({ value: r, label: t(`trips.region.${r}`) })),
+];
+
+export const difficultyOptions = (t) => [
+  { value: '', label: t('trips.anyDifficulty') },
+  ...[1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: `${n} / 5 — ${t(`design.diff.${n}`)}` })),
+];
+
+const SORT_KEYS = {
+  date_asc: 'trips.sortDateAsc',
+  date_desc: 'trips.sortDateDesc',
+  difficulty_asc: 'trips.sortDiffAsc',
+  difficulty_desc: 'trips.sortDiffDesc',
+  title_asc: 'trips.sortTitleAsc',
+};
+
+export const sortOptions = (t) => SORT_OPTIONS.map((o) => ({ value: o.value, label: t(SORT_KEYS[o.value]) }));
+
 export const ROLE_OPTIONS = ['HIKER', 'GUIDE', 'ADMIN'].map((r) => ({ value: r, label: r }));
 
 export const PEAKS = [

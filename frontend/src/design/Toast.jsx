@@ -1,7 +1,8 @@
+import { getLang, translate } from '../i18n/index.jsx';
 import React, { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 
 const ToastContext = createContext(null);
-const LABEL = { success: 'Done', error: 'Error', info: 'Note' };
+const LABEL = { success: 'design.done', error: 'design.error', info: 'design.note' };
 
 export function ToastProvider({ children, duration = 4500 }) {
   const [toasts, setToasts] = useState([]);
@@ -28,9 +29,9 @@ export function ToastProvider({ children, duration = 4500 }) {
       <div className="toast-region" aria-live="polite" aria-atomic="false" role="status">
         {toasts.map((t) => (
           <div key={t.id} className={`toast toast--${t.kind}`}>
-            <span className="toast__kind">{LABEL[t.kind]}</span>
+            <span className="toast__kind">{translate(getLang(), LABEL[t.kind])}</span>
             <span className="toast__msg">{t.msg}</span>
-            <button type="button" className="toast__close" onClick={() => dismiss(t.id)} aria-label="Dismiss notification">×</button>
+            <button type="button" className="toast__close" onClick={() => dismiss(t.id)} aria-label={translate(getLang(), 'design.dismiss')}>×</button>
           </div>
         ))}
       </div>

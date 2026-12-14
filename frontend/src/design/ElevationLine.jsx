@@ -1,3 +1,4 @@
+import { getLang, translate } from '../i18n/index.jsx';
 import React, { useId, useMemo } from 'react';
 import { groupDigits } from './format.js';
 
@@ -7,7 +8,7 @@ export function ElevationLine({ profile = [], height = 120, label = 'Elevation p
   const pad = { l: 0, r: 0, t: 16, b: 22 };
   const data = useMemo(() => (Array.isArray(profile) ? profile.map(Number).filter(Number.isFinite) : []), [profile]);
   if (data.length < 2) {
-    return <p className="mono muted">No elevation data</p>;
+    return <p className="mono muted">{translate(getLang(), 'design.noElevation')}</p>;
   }
   const min = Math.min(...data);
   const max = Math.max(...data);

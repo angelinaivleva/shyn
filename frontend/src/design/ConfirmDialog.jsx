@@ -1,9 +1,11 @@
+import { useI18n } from '../i18n/index.jsx';
 import React, { useEffect, useId, useRef } from 'react';
 import { Button } from './Button.jsx';
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', cancelLabel = 'Cancel', onConfirm, onCancel, busy = false, danger = true }) {
+export function ConfirmDialog({ open, title, message, confirmLabel, cancelLabel, onConfirm, onCancel, busy = false, danger = true }) {
+  const { t } = useI18n();
   const ref = useRef(null);
   const restoreRef = useRef(null);
   const titleId = useId();
@@ -52,12 +54,12 @@ export function ConfirmDialog({ open, title, message, confirmLabel = 'Confirm', 
         aria-describedby={message ? msgId : undefined}
         onKeyDown={onKeyDown}
       >
-        <span className="eyebrow">Confirmation</span>
+        <span className="eyebrow">{t('design.confirmation')}</span>
         <h2 id={titleId} className="dialog__title">{title}</h2>
         {message && <p id={msgId}>{message}</p>}
         <div className="dialog__actions">
-          <Button variant="ghost" onClick={onCancel} disabled={busy}>{cancelLabel}</Button>
-          <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm} loading={busy}>{confirmLabel}</Button>
+          <Button variant="ghost" onClick={onCancel} disabled={busy}>{cancelLabel ?? t('common.cancel')}</Button>
+          <Button variant={danger ? 'danger' : 'primary'} onClick={onConfirm} loading={busy}>{confirmLabel ?? t('common.confirm')}</Button>
         </div>
       </div>
     </div>

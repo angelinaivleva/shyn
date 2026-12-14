@@ -1,0 +1,46 @@
+# Full stack: PostgreSQL + Spring Boot backend + React/Nginx frontend.
+# Usage: docker compose -f docker-compose.full.yml up --build
+# Then open http://localhost:8081
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shyn
+      POSTGRES_USER: shyn
+      POSTGRES_PASSWORD: shyn
+    ports:
+      - "5433:5432"
+    volumes:
+      - shyn-full-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shyn -d shyn"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/shyn
+      DB_USERNAME: shyn
+      DB_PASSWORD: shyn
+      JWT_SECRET: ${JWT_SECRET:-shyn-local-docker-dev-secret-change-me-0123456789abcdef}
+      CORS_ORIGIN: http://localhost:8081
+      SERVER_PORT: "8080"
+      SEED_ENABLED: ${SEED_ENABLED:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8081
+    ports:
+      - "8081:80"
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  shyn-full-data:

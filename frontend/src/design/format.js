@@ -1,3 +1,4 @@
+import { getLocale } from '../i18n';
 const TZ = 'Asia/Almaty';
 
 /** exhibitNo(7) -> "07"; exhibitNo(123) -> "123" */
@@ -41,12 +42,12 @@ function toDate(iso) {
 export function formatDate(iso, opts = {}) {
   const d = toDate(iso);
   if (!d) return '—';
-  const parts = new Intl.DateTimeFormat('en-GB', {
+  const parts = new Intl.DateTimeFormat(getLocale(), {
     timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric', ...opts,
   }).formatToParts(d);
   const get = (t) => parts.find((p) => p.type === t)?.value ?? '';
   if (opts.hour || opts.minute) {
-    return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric', ...opts })
+    return new Intl.DateTimeFormat(getLocale(), { timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric', ...opts })
       .format(d).toUpperCase();
   }
   return `${get('day')} ${get('month').toUpperCase().replace('.', '')} ${get('year')}`.trim();
@@ -56,7 +57,7 @@ export function formatDate(iso, opts = {}) {
 export function formatDateTime(iso) {
   const d = toDate(iso);
   if (!d) return '—';
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(getLocale(), {
     timeZone: TZ, day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false,
   }).format(d).toUpperCase();
 }

@@ -207,6 +207,14 @@ textarea:focus-visible, [tabindex]:focus-visible { outline: var(--focus); outlin
 .site-nav a.active::after { transform: scaleX(1); background: var(--c-ink); }
 .site-nav a.active::before { content: ''; position: absolute; left: -12px; top: 50%; width: 5px; height: 5px; background: var(--c-ink); transform: translateY(-50%); }
 .site-nav__user { font-family: var(--f-mono); font-size: 10px; color: var(--c-stone); text-transform: uppercase; letter-spacing: var(--track-label); }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; }
+.lang-switch__btn {
+  font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: var(--track-label);
+  min-height: 44px; min-width: 40px; padding: 0 8px; background: transparent; color: var(--c-ink);
+  border: 1px solid transparent; cursor: pointer;
+}
+.lang-switch__btn:hover { border-color: var(--c-ink); }
+.lang-switch__btn[aria-pressed="true"] { background: var(--c-ink); color: var(--c-paper); border-color: var(--c-ink); }
 .menu-toggle {
   display: none; min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--c-ink); background: transparent; cursor: pointer;
   font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: var(--track-label);
@@ -221,6 +229,9 @@ textarea:focus-visible, [tabindex]:focus-visible { outline: var(--focus); outlin
   .site-nav a, .site-nav button.site-nav__link { border-bottom: var(--rule); padding: 14px 0; justify-content: flex-start; }
   .site-nav a::after { display: none; }
   .site-nav a.active::before { left: auto; right: 0; }
+  .lang-switch { padding-top: var(--s-3); gap: 6px; }
+  .lang-switch__btn { min-width: 48px; border-color: var(--c-ink); }
+  .lang-switch__btn[aria-pressed="true"] { border-color: var(--c-ink); }
 }
 .site-footer {
   border-top: var(--rule-ink); padding: var(--s-7) var(--gutter) var(--s-6); display: grid; gap: var(--s-5);

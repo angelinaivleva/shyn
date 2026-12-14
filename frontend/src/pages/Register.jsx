@@ -4,10 +4,12 @@ import { Button, Field, useToast } from '../design';
 import { useAuth } from '../context/AuthContext';
 import { validateRegister, hasErrors } from '../features/validation';
 import { errorMessage, toFieldErrors } from '../features/errors';
+import { useI18n } from '../i18n';
 import useTitle from '../routes/useTitle';
 
 export default function Register() {
-  useTitle('Register');
+  const { t } = useI18n();
+  useTitle(t('auth.registerTitle'));
   const { register } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
@@ -33,7 +35,7 @@ export default function Register() {
     setBusy(true);
     try {
       const user = await register(clean);
-      toast.success(`Account created. Welcome, ${user.displayName}`);
+      toast.success(t('auth.created', { name: user.displayName }));
       navigate('/trips', { replace: true });
     } catch (err) {
       setErrors(toFieldErrors(err));
@@ -47,31 +49,31 @@ export default function Register() {
 
   return (
     <section className="container stack" aria-labelledby="register-title">
-      <p className="mono caption">BASE CAMP — NEW MEMBER</p>
-      <h1 id="register-title" className="page-title">Register</h1>
+      <p className="mono caption">{t('auth.registerEyebrow')}</p>
+      <h1 id="register-title" className="page-title">{t('auth.registerTitle')}</h1>
       <form className="form" onSubmit={onSubmit} noValidate>
         {formError && (
           <p className="status-label" role="alert">
             {formError}
           </p>
         )}
-        <Field label="Display name" name="displayName" autoComplete="name" value={values.displayName} onChange={onChange} error={errors.displayName} />
-        <Field label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={onChange} error={errors.email} />
+        <Field label={t('auth.displayName')} name="displayName" autoComplete="name" value={values.displayName} onChange={onChange} error={errors.displayName} />
+        <Field label={t('common.email')} name="email" type="email" autoComplete="email" value={values.email} onChange={onChange} error={errors.email} />
         <Field
-          label="Password"
+          label={t('common.password')}
           name="password"
           type="password"
           autoComplete="new-password"
-          hint="At least 8 characters, with a letter and a digit"
+          hint={t('auth.passwordHint')}
           value={values.password}
           onChange={onChange}
           error={errors.password}
         />
         <div className="row">
           <Button type="submit" loading={busy} disabled={busy}>
-            Create account
+            {t('auth.createAccount')}
           </Button>
-          <Link to="/login">Already registered? Log in</Link>
+          <Link to="/login">{t('auth.haveAccount')}</Link>
         </div>
       </form>
     </section>

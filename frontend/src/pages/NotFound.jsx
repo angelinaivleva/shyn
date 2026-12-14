@@ -1,16 +1,18 @@
 import { Link } from 'react-router-dom';
+import { useI18n } from '../i18n';
 import useTitle from '../routes/useTitle';
 
-export default function NotFound({ message = 'This route leads nowhere. The trail may have been removed.' }) {
-  useTitle('Not found');
+export default function NotFound({ message }) {
+  const { t } = useI18n();
+  useTitle(t('common.nfTitle'));
   return (
     <section className="container stack" aria-labelledby="nf-title">
-      <p className="mono caption">ERROR 404 — OFF TRAIL</p>
+      <p className="mono caption">{t('common.nfEyebrow')}</p>
       <h1 id="nf-title" className="display big-number">404</h1>
-      <p>{message}</p>
+      <p>{message ?? t('common.nfMessage')}</p>
       <p>
         <Link to="/trips" className="btn">
-          Back to trips
+          {t('common.backToTrips')}
         </Link>
       </p>
     </section>

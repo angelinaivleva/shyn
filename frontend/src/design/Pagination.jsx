@@ -1,3 +1,4 @@
+import { useI18n } from '../i18n/index.jsx';
 import React from 'react';
 import { Button } from './Button.jsx';
 
@@ -12,10 +13,11 @@ function pageList(page, total) {
 
 /** 0-based page */
 export function Pagination({ page = 0, totalPages = 0, onChange }) {
+  const { t } = useI18n();
   if (!totalPages || totalPages <= 1) return null;
   return (
-    <nav className="pagination" aria-label="Pagination">
-      <Button variant="ghost" onClick={() => onChange?.(page - 1)} disabled={page <= 0}>Prev</Button>
+    <nav className="pagination" aria-label={t('design.pagination')}>
+      <Button variant="ghost" onClick={() => onChange?.(page - 1)} disabled={page <= 0}>{t('design.prev')}</Button>
       <div className="pagination__pages">
         {pageList(page, totalPages).map((p) => (typeof p === 'string'
           ? <span key={p} className="mono" aria-hidden="true" style={{ alignSelf: 'center' }}>…</span>
@@ -25,13 +27,13 @@ export function Pagination({ page = 0, totalPages = 0, onChange }) {
               type="button"
               className="pagination__page"
               aria-current={p === page ? 'page' : undefined}
-              aria-label={`Page ${p + 1}`}
+              aria-label={t('design.page', { n: p + 1 })}
               onClick={() => p !== page && onChange?.(p)}
             >{String(p + 1).padStart(2, '0')}</button>
           )))}
       </div>
-      <span className="mono muted sr-only">Page {page + 1} of {totalPages}</span>
-      <Button variant="ghost" onClick={() => onChange?.(page + 1)} disabled={page >= totalPages - 1}>Next</Button>
+      <span className="mono muted sr-only">{t('design.pageOf', { n: page + 1, total: totalPages })}</span>
+      <Button variant="ghost" onClick={() => onChange?.(page + 1)} disabled={page >= totalPages - 1}>{t('design.next')}</Button>
     </nav>
   );
 }

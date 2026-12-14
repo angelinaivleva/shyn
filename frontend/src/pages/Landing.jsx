@@ -13,9 +13,11 @@ import { listTrips } from '../api/trips';
 import useAsync from '../features/useAsync';
 import { errorMessage } from '../features/errors';
 import { PEAKS } from '../features/options';
+import { useI18n } from '../i18n';
 import useTitle from '../routes/useTitle';
 
 export default function Landing() {
+  const { t } = useI18n();
   useTitle(null);
   const { data, error, loading, reload } = useAsync(() => listTrips({ size: 8, sort: 'date_asc' }), []);
   const trips = data?.content || [];
@@ -24,18 +26,17 @@ export default function Landing() {
     <>
       <section className="hero container" aria-labelledby="hero-title">
         <h1 id="hero-title" className="hero__title">
-          Shyn<span className="sr-only"> — hiking expeditions in the Almaty region</span>
+          Shyn<span className="sr-only">{t('landing.srTitle')}</span>
         </h1>
         <div className="hero__caption stack">
-          <p className="mono caption">EXHIBIT 00 — THE MOUNTAIN · 43.0567 N / 76.9876 E</p>
-          <p className="display" lang="kk">шың — peak</p>
+          <p className="mono caption">{t('landing.exhibit')}</p>
+          <p className="display" lang="kk">{t('landing.peak')}</p>
           <p className="lead">
-            Guided expeditions into the ridges above Almaty. Small groups, honest difficulty,
-            a waitlist that keeps its order.
+            {t('landing.lead')}
           </p>
           <p className="row">
             <Link to="/trips" className="btn">
-              Browse expeditions
+              {t('landing.browse')}
             </Link>
           </p>
         </div>
@@ -46,24 +47,24 @@ export default function Landing() {
         </div>
       </section>
 
-      <Marquee items={PEAKS} label="Peaks of the Zailiyskiy Alatau" />
+      <Marquee items={PEAKS} label={t('landing.peaksLabel')} />
 
       <section className="container stack" aria-labelledby="hall-title">
         <div className="row">
           <h2 id="hall-title" className="page-title">
-            The exhibition hall
+            {t('landing.hall')}
           </h2>
-          <span className="mono caption">UPCOMING — SCROLL HORIZONTALLY</span>
+          <span className="mono caption">{t('landing.upcomingScroll')}</span>
         </div>
-        {loading && <Loader label="Loading upcoming trips" />}
+        {loading && <Loader label={t('landing.loadingUpcoming')} />}
         {!loading && error && (
-          <ErrorState title="Could not load trips" message={errorMessage(error)} onRetry={reload} />
+          <ErrorState title={t('common.couldNotLoadTrips')} message={errorMessage(error)} onRetry={reload} />
         )}
         {!loading && !error && trips.length === 0 && (
-          <EmptyState title="The hall is empty" message="No upcoming expeditions yet. Check back soon." />
+          <EmptyState title={t('landing.emptyTitle')} message={t('landing.emptyMessage')} />
         )}
         {!loading && !error && trips.length > 0 && (
-          <ul className="hall" aria-label="Upcoming expeditions" tabIndex={0}>
+          <ul className="hall" aria-label={t('landing.upcomingList')} tabIndex={0}>
             {trips.map((trip, i) => (
               <li key={trip.id} className="hall__item">
                 <TripCard trip={trip} index={i} />
@@ -72,7 +73,7 @@ export default function Landing() {
           </ul>
         )}
         <p>
-          <Link to="/trips">See all expeditions</Link>
+          <Link to="/trips">{t('landing.seeAll')}</Link>
         </p>
       </section>
     </>

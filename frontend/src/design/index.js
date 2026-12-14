@@ -10,7 +10,7 @@ export { EmptyState } from './EmptyState.jsx';
 export { ErrorState } from './ErrorState.jsx';
 export { ErrorFallback } from './ErrorFallback.jsx';
 export { Pagination } from './Pagination.jsx';
-export { TripCard, tripStatus } from './TripCard.jsx';
+export { TripCard, tripStatus, regionName } from './TripCard.jsx';
 export { DifficultyScale } from './DifficultyScale.jsx';
 export { ElevationLine } from './ElevationLine.jsx';
 export { RoleBadge } from './RoleBadge.jsx';

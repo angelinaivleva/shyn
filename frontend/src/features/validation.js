@@ -1,4 +1,8 @@
 // Client-side validation mirroring the server rules (CONTRACT §3 / §4).
+import { getLang, translate } from '../i18n';
+
+/** Translated validation message in the current language (English outside the provider). */
+const m = (key, vars) => translate(getLang(), `validation.${key}`, vars);
 
 export const REGIONS = ['Ile-Alatau', 'Talgar', 'Kolsai', 'Charyn', 'Medeu'];
 
@@ -18,9 +22,9 @@ export function almatyToday(now = new Date()) {
 
 function validateEmail(value) {
   const v = str(value);
-  if (!v) return 'Email is required';
-  if (v.length > 120) return 'Email must be at most 120 characters';
-  if (!EMAIL_RE.test(v)) return 'Enter a valid email address';
+  if (!v) return m('emailRequired');
+  if (v.length > 120) return m('emailMax', { max: 120 });
+  if (!EMAIL_RE.test(v)) return m('emailInvalid');
   return null;
 }
 
@@ -28,7 +32,7 @@ export function validateLogin(values = {}) {
   const errors = {};
   const email = validateEmail(values.email);
   if (email) errors.email = email;
-  if (!str(values.password)) errors.password = 'Password is required';
+  if (!str(values.password)) errors.password = m('passwordRequired');
   return errors;
 }
 
@@ -38,25 +42,25 @@ export function validateRegister(values = {}) {
   if (email) errors.email = email;
 
   const password = values.password === undefined || values.password === null ? '' : String(values.password);
-  if (!password) errors.password = 'Password is required';
-  else if (password.length < 8) errors.password = 'Password must be at least 8 characters';
+  if (!password) errors.password = m('passwordRequired');
+  else if (password.length < 8) errors.password = m('passwordMin', { min: 8 });
   else if (!/[A-Za-z]/.test(password) || !/\d/.test(password))
-    errors.password = 'Password must contain at least one letter and one digit';
+    errors.password = m('passwordLetterDigit');
 
   const name = str(values.displayName);
-  if (!name) errors.displayName = 'Display name is required';
+  if (!name) errors.displayName = m('nameRequired');
   else if (name.length < 2 || name.length > 80)
-    errors.displayName = 'Display name must be 2-80 characters';
+    errors.displayName = m('nameLength', { min: 2, max: 80 });
   return errors;
 }
 
 function numberRule(raw, { min, max, integer, required, label }) {
   const v = str(raw);
-  if (!v) return required ? `${label} is required` : null;
+  if (!v) return required ? m('fieldRequired', { label: m(label) }) : null;
   const n = Number(v);
-  if (!Number.isFinite(n)) return `${label} must be a number`;
-  if (integer && !Number.isInteger(n)) return `${label} must be a whole number`;
-  if (n < min || n > max) return `${label} must be between ${min} and ${max}`;
+  if (!Number.isFinite(n)) return m('fieldNumber', { label: m(label) });
+  if (integer && !Number.isInteger(n)) return m('fieldWhole', { label: m(label) });
+  if (n < min || n > max) return m('fieldBetween', { label: m(label), min, max });
   return null;
 }
 
@@ -72,27 +76,27 @@ export function parseProfile(text) {
 export function validateTrip(values = {}, { today = almatyToday() } = {}) {
   const errors = {};
   const title = str(values.title);
-  if (!title) errors.title = 'Title is required';
-  else if (title.length < 3 || title.length > 120) errors.title = 'Title must be 3-120 characters';
+  if (!title) errors.title = m('titleRequired');
+  else if (title.length < 3 || title.length > 120) errors.title = m('titleLength', { min: 3, max: 120 });
 
   const region = str(values.region);
-  if (!region) errors.region = 'Region is required';
-  else if (region.length > 60) errors.region = 'Region must be at most 60 characters';
+  if (!region) errors.region = m('regionRequired');
+  else if (region.length > 60) errors.region = m('regionMax', { max: 60 });
 
   if (str(values.description).length > 2000)
-    errors.description = 'Description must be at most 2000 characters';
+    errors.description = m('descriptionMax', { max: 2000 });
 
   const startDate = str(values.startDate);
-  if (!startDate) errors.startDate = 'Start date is required';
-  else if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate)) errors.startDate = 'Enter a valid date';
-  else if (startDate < today) errors.startDate = 'Start date must be today or later';
+  if (!startDate) errors.startDate = m('startDateRequired');
+  else if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate)) errors.startDate = m('dateInvalid');
+  else if (startDate < today) errors.startDate = m('startDatePast');
 
   const rules = {
-    difficulty: { min: 1, max: 5, integer: true, required: true, label: 'Difficulty' },
-    maxParticipants: { min: 1, max: 100, integer: true, required: true, label: 'Max participants' },
-    distanceKm: { min: 0, max: 200, integer: false, required: false, label: 'Distance' },
-    elevationGainM: { min: 0, max: 9000, integer: true, required: false, label: 'Elevation gain' },
-    maxAltitudeM: { min: 0, max: 8000, integer: true, required: false, label: 'Max altitude' },
+    difficulty: { min: 1, max: 5, integer: true, required: true, label: 'labelDifficulty' },
+    maxParticipants: { min: 1, max: 100, integer: true, required: true, label: 'labelMaxParticipants' },
+    distanceKm: { min: 0, max: 200, integer: false, required: false, label: 'labelDistance' },
+    elevationGainM: { min: 0, max: 9000, integer: true, required: false, label: 'labelElevationGain' },
+    maxAltitudeM: { min: 0, max: 8000, integer: true, required: false, label: 'labelMaxAltitude' },
   };
   Object.entries(rules).forEach(([field, rule]) => {
     const msg = numberRule(values[field], rule);
@@ -100,13 +104,13 @@ export function validateTrip(values = {}, { today = almatyToday() } = {}) {
   });
 
   if (str(values.meetingPoint).length > 200)
-    errors.meetingPoint = 'Meeting point must be at most 200 characters';
+    errors.meetingPoint = m('meetingPointMax', { max: 200 });
 
   const profileText = str(values.elevationProfile);
   if (profileText) {
     const profile = parseProfile(profileText);
     if (!profile || profile.length < 2 || profile.length > 40 || profile.some((n) => n > 8000)) {
-      errors.elevationProfile = 'Use 2-40 comma-separated whole numbers between 0 and 8000';
+      errors.elevationProfile = m('elevationProfile');
     }
   }
   return errors;

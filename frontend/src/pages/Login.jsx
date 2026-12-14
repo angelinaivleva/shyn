@@ -4,10 +4,12 @@ import { Button, Field, useToast } from '../design';
 import { useAuth } from '../context/AuthContext';
 import { validateLogin, hasErrors } from '../features/validation';
 import { errorMessage, toFieldErrors } from '../features/errors';
+import { useI18n } from '../i18n';
 import useTitle from '../routes/useTitle';
 
 export default function Login() {
-  useTitle('Log in');
+  const { t } = useI18n();
+  useTitle(t('auth.loginTitle'));
   const { login } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
@@ -29,11 +31,11 @@ export default function Login() {
     setBusy(true);
     try {
       const user = await login(clean.email, clean.password);
-      toast.success(`Welcome back, ${user.displayName}`);
+      toast.success(t('auth.welcomeBack', { name: user.displayName }));
       navigate(location.state?.from || '/trips', { replace: true });
     } catch (err) {
       setErrors(toFieldErrors(err));
-      const msg = err?.response?.status === 401 ? errorMessage(err, 'Invalid email or password') : errorMessage(err);
+      const msg = err?.response?.status === 401 ? errorMessage(err, t('auth.invalid')) : errorMessage(err);
       setFormError(msg);
       toast.error(msg);
     } finally {
@@ -43,21 +45,21 @@ export default function Login() {
 
   return (
     <section className="container stack" aria-labelledby="login-title">
-      <p className="mono caption">BASE CAMP — AUTHENTICATION</p>
-      <h1 id="login-title" className="page-title">Log in</h1>
+      <p className="mono caption">{t('auth.loginEyebrow')}</p>
+      <h1 id="login-title" className="page-title">{t('auth.loginTitle')}</h1>
       <form className="form" onSubmit={onSubmit} noValidate>
         {formError && (
           <p className="status-label" role="alert">
             {formError}
           </p>
         )}
-        <Field label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={onChange} error={errors.email} />
-        <Field label="Password" name="password" type="password" autoComplete="current-password" value={values.password} onChange={onChange} error={errors.password} />
+        <Field label={t('common.email')} name="email" type="email" autoComplete="email" value={values.email} onChange={onChange} error={errors.email} />
+        <Field label={t('common.password')} name="password" type="password" autoComplete="current-password" value={values.password} onChange={onChange} error={errors.password} />
         <div className="row">
           <Button type="submit" loading={busy} disabled={busy}>
-            Log in
+            {t('auth.loginTitle')}
           </Button>
-          <Link to="/register">No account? Register</Link>
+          <Link to="/register">{t('auth.noAccount')}</Link>
         </div>
       </form>
     </section>

@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import { REGIONS, almatyToday, hasErrors, parseProfile, validateTrip } from '../features/validation';
 import { errorMessage, statusOf, toFieldErrors } from '../features/errors';
 import useTitle from '../routes/useTitle';
+import { useI18n } from '../i18n';
 import NotFound from './NotFound';
 
 const EMPTY = {
@@ -60,7 +61,8 @@ function toRequest(v) {
 export default function TripForm() {
   const { id } = useParams();
   const editing = id !== undefined;
-  useTitle(editing ? 'Edit trip' : 'New trip');
+  const { t } = useI18n();
+  useTitle(editing ? t('form.editTitle') : t('form.newTitle'));
   const { user, isRole } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
@@ -93,8 +95,8 @@ export default function TripForm() {
 
   const regionOptions = useMemo(() => {
     const list = REGIONS.includes(values.region) || !values.region ? REGIONS : [...REGIONS, values.region];
-    return [{ value: '', label: 'Choose a region' }, ...list.map((r) => ({ value: r, label: r }))];
-  }, [values.region]);
+    return [{ value: '', label: t('form.chooseRegion') }, ...list.map((r) => ({ value: r, label: r }))];
+  }, [values.region, t]);
 
   const preview = useMemo(() => {
     const p = parseProfile(values.elevationProfile);
@@ -113,14 +115,14 @@ export default function TripForm() {
     const errs = validateTrip(values, { today: almatyToday() });
     setErrors(errs);
     if (hasErrors(errs)) {
-      setFormError('Please fix the highlighted fields.');
+      setFormError(t('form.fixFields'));
       return;
     }
     setBusy(true);
     try {
       const body = toRequest(values);
       const saved = editing ? await updateTrip(id, body) : await createTrip(body);
-      toast.success(editing ? 'Trip updated' : 'Trip created');
+      toast.success(editing ? t('form.updated') : t('form.created'));
       navigate(`/trips/${saved.id}`);
     } catch (err) {
       const fe = toFieldErrors(err);
@@ -133,23 +135,23 @@ export default function TripForm() {
     }
   };
 
-  if (load.loading) return <Loader label="Loading trip" />;
-  if (load.error && statusOf(load.error) === 404) return <NotFound message="This trip does not exist." />;
+  if (load.loading) return <Loader label={t('form.loading')} />;
+  if (load.error && statusOf(load.error) === 404) return <NotFound message={t('form.notFound')} />;
   if (load.error) {
     return (
       <div className="container">
-        <ErrorState title="Could not load trip" message={errorMessage(load.error)} onRetry={() => setAttempt((a) => a + 1)} />
+        <ErrorState title={t('form.loadError')} message={errorMessage(load.error)} onRetry={() => setAttempt((a) => a + 1)} />
       </div>
     );
   }
   if (editing && load.trip && user && load.trip.guide?.id !== user.id) {
     return (
       <section className="container stack">
-        <p className="mono caption">ERROR 403</p>
-        <h1 className="page-title">Not your trip</h1>
-        <p>Only the guide who created this trip can edit it{isRole('ADMIN') ? '. Admins may delete it from the trip page.' : '.'}</p>
+        <p className="mono caption">{t('form.error403')}</p>
+        <h1 className="page-title">{t('form.notYours')}</h1>
+        <p>{isRole('ADMIN') ? t('form.onlyGuideAdmin') : t('form.onlyGuide')}</p>
         <p>
-          <Link to="/studio">Back to Guide Studio</Link>
+          <Link to="/studio">{t('form.backToStudio')}</Link>
         </p>
       </section>
     );
@@ -157,9 +159,9 @@ export default function TripForm() {
 
   return (
     <section className="container stack" aria-labelledby="tripform-title">
-      <p className="mono caption">{editing ? `EDITING — ${load.trip?.title?.toUpperCase()}` : 'NEW EXHIBIT'}</p>
+      <p className="mono caption">{editing ? t('form.editingEyebrow', { title: load.trip?.title?.toUpperCase() ?? '' }) : t('form.newEyebrow')}</p>
       <h1 id="tripform-title" className="page-title">
-        {editing ? 'Edit trip' : 'New trip'}
+        {editing ? t('form.editTitle') : t('form.newTitle')}
       </h1>
       <form className="form" onSubmit={onSubmit} noValidate>
         {formError && (
@@ -167,42 +169,42 @@ export default function TripForm() {
             {formError}
           </p>
         )}
-        <Field label="Title" name="title" value={values.title} onChange={onChange} error={errors.title} required maxLength={120} />
+        <Field label={t('form.title')} name="title" value={values.title} onChange={onChange} error={errors.title} required maxLength={120} />
         <div className="form__row">
-          <Select label="Region" name="region" value={values.region} onChange={onChange} options={regionOptions} error={errors.region} required />
-          <Field label="Start date" name="startDate" type="date" min={almatyToday()} value={values.startDate} onChange={onChange} error={errors.startDate} required />
+          <Select label={t('form.region')} name="region" value={values.region} onChange={onChange} options={regionOptions} error={errors.region} required />
+          <Field label={t('form.startDate')} name="startDate" type="date" min={almatyToday()} value={values.startDate} onChange={onChange} error={errors.startDate} required />
         </div>
-        <Field label="Description" name="description" as="textarea" rows={5} value={values.description} onChange={onChange} error={errors.description} maxLength={2000} />
+        <Field label={t('form.description')} name="description" as="textarea" rows={5} value={values.description} onChange={onChange} error={errors.description} maxLength={2000} />
         <div className="form__row">
-          <Select label="Difficulty" name="difficulty" value={values.difficulty} onChange={onChange} options={DIFFICULTY} error={errors.difficulty} />
-          <Field label="Max participants" name="maxParticipants" type="number" min={1} max={100} inputMode="numeric" value={values.maxParticipants} onChange={onChange} error={errors.maxParticipants} required />
+          <Select label={t('form.difficulty')} name="difficulty" value={values.difficulty} onChange={onChange} options={DIFFICULTY} error={errors.difficulty} />
+          <Field label={t('form.maxParticipants')} name="maxParticipants" type="number" min={1} max={100} inputMode="numeric" value={values.maxParticipants} onChange={onChange} error={errors.maxParticipants} required />
         </div>
         <div className="form__row">
-          <Field label="Distance (km)" name="distanceKm" type="number" min={0} max={200} step="0.1" value={values.distanceKm} onChange={onChange} error={errors.distanceKm} />
-          <Field label="Elevation gain (m)" name="elevationGainM" type="number" min={0} max={9000} value={values.elevationGainM} onChange={onChange} error={errors.elevationGainM} />
-          <Field label="Max altitude (m)" name="maxAltitudeM" type="number" min={0} max={8000} value={values.maxAltitudeM} onChange={onChange} error={errors.maxAltitudeM} />
+          <Field label={t('form.distance')} name="distanceKm" type="number" min={0} max={200} step="0.1" value={values.distanceKm} onChange={onChange} error={errors.distanceKm} />
+          <Field label={t('form.elevationGain')} name="elevationGainM" type="number" min={0} max={9000} value={values.elevationGainM} onChange={onChange} error={errors.elevationGainM} />
+          <Field label={t('form.maxAltitude')} name="maxAltitudeM" type="number" min={0} max={8000} value={values.maxAltitudeM} onChange={onChange} error={errors.maxAltitudeM} />
         </div>
-        <Field label="Meeting point" name="meetingPoint" value={values.meetingPoint} onChange={onChange} error={errors.meetingPoint} maxLength={200} />
+        <Field label={t('form.meetingPoint')} name="meetingPoint" value={values.meetingPoint} onChange={onChange} error={errors.meetingPoint} maxLength={200} />
         <Field
-          label="Elevation profile"
+          label={t('form.elevationProfile')}
           name="elevationProfile"
-          hint="2-40 altitudes in metres, comma-separated, e.g. 1800,2100,2500"
+          hint={t('form.profileHint')}
           value={values.elevationProfile}
           onChange={onChange}
           error={errors.elevationProfile}
         />
         <div aria-live="polite">
           {preview ? (
-            <ElevationLine profile={preview} height={120} label="Elevation profile preview" />
+            <ElevationLine profile={preview} height={120} label={t('form.previewLabel')} />
           ) : (
-            <p className="caption">The profile preview appears once at least two valid altitudes are entered.</p>
+            <p className="caption">{t('form.previewEmpty')}</p>
           )}
         </div>
         <div className="row">
           <Button type="submit" loading={busy} disabled={busy}>
-            {editing ? 'Save changes' : 'Create trip'}
+            {editing ? t('form.save') : t('form.create')}
           </Button>
-          <Link to={editing ? `/trips/${id}` : '/studio'}>Cancel</Link>
+          <Link to={editing ? `/trips/${id}` : '/studio'}>{t('form.cancel')}</Link>
         </div>
       </form>
     </section>

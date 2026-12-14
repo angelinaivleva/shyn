@@ -1,0 +1,43 @@
+/* Shyn design tokens — "The mountain as an exhibition" */
+:root {
+  --c-paper: #F3F2EE;
+  --c-ink: #0B0B0B;
+  --c-stone: #8C8B86;
+  --c-stone-2: #B4B2AC;
+  --c-stone-3: #CFCDC7;
+  --c-hairline: #D8D6D0;
+  --c-accent: #FF4A1C;
+  --c-white: #FFFFFF;
+
+  --f-display: 'Archivo Variable', 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --f-body: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+
+  --fs-label: 10.5px;
+  --fs-small: 13px;
+  --fs-body: 16px;
+  --fs-lead: clamp(18px, 1.6vw, 22px);
+  --fs-h3: clamp(20px, 2vw, 28px);
+  --fs-h2: clamp(32px, 5vw, 64px);
+  --fs-h1: clamp(44px, 9vw, 14vw);
+  --fs-mega: clamp(56px, 14vw, 14vw);
+
+  --track-label: 0.14em;
+  --track-display: -0.035em;
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 112px; --s-10: 160px;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --max-w: 1440px;
+  --radius: 0;
+  --rule: 1px solid var(--c-hairline);
+  --rule-ink: 1px solid var(--c-ink);
+
+  --ease: cubic-bezier(.2,.7,.1,1);
+  --dur-1: 180ms; --dur-2: 420ms; --dur-3: 900ms;
+
+  --focus: 2px solid var(--c-accent);
+  --focus-offset: 3px;
+  --header-h: 64px;
+}

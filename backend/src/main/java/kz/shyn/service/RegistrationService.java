@@ -19,14 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/**
- * Participant management: joining, leaving, the waitlist and its automatic promotion.
- * <p>
- * Concurrency (R9): join, leave and capacity changes first lock the trip row with
- * PESSIMISTIC_WRITE ({@link TripRepository#findByIdForUpdate}). A second transaction on the
- * same trip waits until the first commits, so the "count confirmed, then insert" sequence can
- * never be interleaved and two users can never both take the last seat.
- */
 @Service
 public class RegistrationService {
     private final RegistrationRepository registrationRepository;
@@ -44,14 +36,6 @@ public class RegistrationService {
         this.timeService = timeService;
     }
 
-    /**
-     * Joins a trip: CONFIRMED if a seat is free (R1), otherwise WAITLISTED at the back of the queue (R2).
-     *
-     * @param tripId trip to join
-     * @param userId joining user
-     * @return the created registration with its waitlist position
-     * @throws ConflictException for a past trip (R5), the guide's own trip (R6) or a duplicate (R4)
-     */
     @Transactional
     public RegistrationResponse join(Long tripId, Long userId) {
         Trip trip = lockTrip(tripId);
@@ -83,14 +67,6 @@ public class RegistrationService {
                 assembler.waitlistPosition(registration), registration.getCreatedAt());
     }
 
-    /**
-     * Leaves a trip. If the leaving user held a confirmed seat, the earliest waitlisted
-     * registration is promoted in the same transaction (R3).
-     *
-     * @param tripId trip to leave
-     * @param userId leaving user
-     * @throws NotFoundException when the user has no active registration
-     */
     @Transactional
     public void leave(Long tripId, Long userId) {
         Trip trip = lockTrip(tripId);
@@ -105,13 +81,6 @@ public class RegistrationService {
         }
     }
 
-    /**
-     * Promotes waitlisted registrations (oldest first) while confirmed &lt; capacity.
-     * The caller must already hold the trip row lock.
-     *
-     * @param trip locked trip
-     * @return number of promoted registrations
-     */
     @Transactional
     public int fillFreeSeats(Trip trip) {
         int promoted = 0;
@@ -131,10 +100,6 @@ public class RegistrationService {
         return promoted;
     }
 
-    /**
-     * @param userId current user
-     * @return active (confirmed and waitlisted) registrations ordered by trip date
-     */
     @Transactional(readOnly = true)
     public List<MyRegistrationResponse> myRegistrations(Long userId) {
         return registrationRepository.findActiveByUser(userId).stream()
@@ -143,14 +108,6 @@ public class RegistrationService {
                 .toList();
     }
 
-    /**
-     * Participant list for the trip's guide or an admin: confirmed first, then the waitlist in FIFO order.
-     *
-     * @param tripId trip
-     * @param actor  current user
-     * @return participants
-     * @throws ForbiddenException when the actor is neither the trip's guide nor an admin
-     */
     @Transactional(readOnly = true)
     public List<ParticipantResponse> participants(Long tripId, AuthUser actor) {
         Trip trip = tripRepository.findById(tripId).orElseThrow(() -> new NotFoundException("Trip not found"));

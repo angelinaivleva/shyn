@@ -1,6 +1,4 @@
 #!/bin/sh
-# Minimal Maven Wrapper (script-only): downloads the Maven version pinned in
-# .mvn/wrapper/maven-wrapper.properties into ~/.m2/wrapper and runs it.
 set -e
 BASEDIR=$(cd "$(dirname "$0")" && pwd)
 PROPS="$BASEDIR/.mvn/wrapper/maven-wrapper.properties"

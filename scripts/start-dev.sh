@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Starts the dev stack: Postgres (docker), backend (mvnw, background), frontend (vite).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"

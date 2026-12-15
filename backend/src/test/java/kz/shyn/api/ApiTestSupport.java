@@ -27,7 +27,6 @@ import java.util.Map;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** Shared setup for MockMvc API tests: clean database, user/trip factories, login helper. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -100,7 +99,6 @@ public abstract class ApiTestSupport {
         return objectMapper.readTree(result.getResponse().getContentAsString());
     }
 
-    /** A valid trip request body; tests override single fields to provoke validation errors. */
     protected Map<String, Object> tripBody(String title, int daysFromToday, int maxParticipants) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("title", title);

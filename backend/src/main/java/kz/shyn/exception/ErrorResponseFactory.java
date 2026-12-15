@@ -12,7 +12,6 @@ import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
 
-/** Builds the single error JSON shape used by the advice, the entry point and the access-denied handler. */
 @Component
 public class ErrorResponseFactory {
     private final ObjectMapper objectMapper;

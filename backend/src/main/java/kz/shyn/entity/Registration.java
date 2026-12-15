@@ -23,7 +23,6 @@ public class Registration {
     @Column(nullable = false, length = 12)
     private RegistrationStatus status;
 
-    /** Queue timestamp: the waitlist is ordered FIFO by this value. */
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 

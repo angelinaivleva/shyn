@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Creates shyn-submission.zip at the repo root, without build output,
-# dependencies, secrets (.env) or VCS data. Works from any directory.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

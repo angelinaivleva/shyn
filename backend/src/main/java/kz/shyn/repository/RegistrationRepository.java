@@ -19,15 +19,12 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
     long countByStatus(RegistrationStatus status);
 
-    /** Head of the waitlist: the oldest WAITLISTED registration (FIFO, id breaks ties). */
     Optional<Registration> findFirstByTripIdAndStatusOrderByCreatedAtAscIdAsc(Long tripId, RegistrationStatus status);
 
-    /** Number of waitlisted registrations queued before the given one; position = result + 1. */
     @Query("select count(r) from Registration r where r.trip.id = :tripId and r.status = kz.shyn.entity.RegistrationStatus.WAITLISTED "
             + "and r.id <> :id and (r.createdAt < :createdAt or (r.createdAt = :createdAt and r.id < :id))")
     long countWaitlistedAhead(@Param("tripId") Long tripId, @Param("createdAt") Instant createdAt, @Param("id") Long id);
 
-    /** Per-trip counts grouped by status, used to avoid N+1 queries on list pages. Rows: [tripId, status, count]. */
     @Query("select r.trip.id, r.status, count(r) from Registration r where r.trip.id in :tripIds group by r.trip.id, r.status")
     List<Object[]> countByTripIdsGrouped(@Param("tripIds") Collection<Long> tripIds);
 

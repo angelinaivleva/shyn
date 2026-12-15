@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-/** Returns a JSON 401 when a protected endpoint is called without a valid token. */
 @Component
 public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
     private final ErrorResponseFactory factory;

@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-/** Public sign-up payload. There is deliberately no role field: new accounts are always HIKER. */
 public record RegisterRequest(
         @NotBlank @Email @Size(max = 120) String email,
         @NotBlank @Size(min = 8, max = 72)

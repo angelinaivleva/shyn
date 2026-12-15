@@ -13,7 +13,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Optional;
 
-/** Issues and verifies HS256 JWTs carrying the user id and role. */
 @Service
 public class JwtService {
     private final SecretKey key;
@@ -29,12 +28,6 @@ public class JwtService {
         this.expirationMs = expirationMs;
     }
 
-    /**
-     * Creates a signed token for the given user.
-     *
-     * @param user authenticated user
-     * @return compact JWT string valid for the configured expiry (24h by default)
-     */
     public String generateToken(User user) {
         Date now = new Date();
         return Jwts.builder()
@@ -47,12 +40,6 @@ public class JwtService {
                 .compact();
     }
 
-    /**
-     * Verifies signature and expiry and returns the user id claim.
-     *
-     * @param token compact JWT
-     * @return user id, or empty when the token is invalid or expired
-     */
     public Optional<Long> parseUserId(String token) {
         try {
             Claims claims = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();

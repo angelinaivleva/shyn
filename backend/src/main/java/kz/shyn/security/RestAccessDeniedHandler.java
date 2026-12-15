@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-/** Returns a JSON 403 when an authenticated user lacks the required role. */
 @Component
 public class RestAccessDeniedHandler implements AccessDeniedHandler {
     private final ErrorResponseFactory factory;

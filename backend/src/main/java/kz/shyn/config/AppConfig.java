@@ -19,13 +19,11 @@ import java.time.Clock;
 @Configuration
 public class AppConfig {
 
-    /** Injected everywhere "now" is needed, so tests can control time. */
     @Bean
     public Clock clock() {
         return Clock.systemUTC();
     }
 
-    /** Registered automatically by Spring Boot. Trims every incoming JSON string, so "  Kolsai " is stored as "Kolsai". */
     @Bean
     public Module trimStringsModule() {
         SimpleModule module = new SimpleModule("trim-strings");

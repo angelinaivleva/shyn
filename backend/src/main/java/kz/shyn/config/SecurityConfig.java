@@ -22,11 +22,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * Stateless security: no sessions, no CSRF (no cookies are used), JWT filter before the
- * username/password filter. URL rules give coarse role checks; ownership checks (own trip)
- * live in the services because they need data from the database.
- */
 @Configuration
 public class SecurityConfig {
 
@@ -54,7 +49,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /** Prevents Spring Boot from also registering the JWT filter as a plain servlet filter. */
     @Bean
     public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration(JwtAuthenticationFilter filter) {
         FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(filter);

@@ -1,4 +1,3 @@
-# Starts the dev stack: Postgres (docker), backend (new window), frontend (this window).
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 

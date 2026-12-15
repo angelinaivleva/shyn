@@ -20,7 +20,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Administration: user search, role changes, blocking and platform statistics. */
 @Service
 public class AdminService {
     private final UserRepository userRepository;
@@ -38,12 +37,6 @@ public class AdminService {
         this.timeService = timeService;
     }
 
-    /**
-     * @param q    optional text matched against email and display name
-     * @param page 0-based page
-     * @param size page size (max 100)
-     * @return page of users ordered by id
-     */
     @Transactional(readOnly = true)
     public PageResponse<UserResponse> listUsers(String q, int page, int size) {
         String term = q == null || q.isBlank() ? null : q.trim();
@@ -52,15 +45,6 @@ public class AdminService {
         return PageResponse.of(result, result.getContent().stream().map(userMapper::toResponse).toList());
     }
 
-    /**
-     * Changes a user's role and/or blocked flag. Admins cannot block or demote themselves,
-     * and the last admin can never be demoted, so the platform always keeps one administrator.
-     *
-     * @param id      target user
-     * @param request new role and/or blocked flag
-     * @param actor   admin performing the change
-     * @return updated user
-     */
     @Transactional
     public UserResponse updateUser(Long id, UpdateUserRequest request, AuthUser actor) {
         User user = userRepository.findById(id).orElseThrow(() -> new NotFoundException("User not found"));
@@ -86,7 +70,6 @@ public class AdminService {
         return userMapper.toResponse(userRepository.save(user));
     }
 
-    /** @return platform-wide counters for the admin dashboard */
     @Transactional(readOnly = true)
     public StatsResponse stats() {
         return new StatsResponse(userRepository.count(), userRepository.countByRole(Role.HIKER),

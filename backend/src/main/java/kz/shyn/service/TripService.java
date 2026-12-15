@@ -27,7 +27,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Trip catalogue: search, CRUD and the ownership / capacity rules around it. */
 @Service
 public class TripService {
     private final TripRepository tripRepository;
@@ -50,19 +49,10 @@ public class TripService {
         this.timeService = timeService;
     }
 
-    /** Search criteria for {@link #search}. Null fields are ignored. */
     public record TripQuery(String q, String region, Integer difficulty, LocalDate dateFrom,
                             boolean mine, boolean includePast, String sort, int page, int size) {
     }
 
-    /**
-     * Filtered, sorted, paginated trip list. Past trips are hidden unless requested or when
-     * a guide lists their own trips.
-     *
-     * @param query criteria
-     * @param actor current user or null
-     * @return page envelope
-     */
     @Transactional(readOnly = true)
     public PageResponse<TripResponse> search(TripQuery query, AuthUser actor) {
         if (query.mine() && actor == null) {
@@ -75,24 +65,12 @@ public class TripService {
         return PageResponse.of(page, assembler.toResponses(page.getContent(), userId));
     }
 
-    /**
-     * @param id    trip id
-     * @param actor current user or null
-     * @return trip details
-     */
     @Transactional(readOnly = true)
     public TripResponse get(Long id, AuthUser actor) {
         Trip trip = tripRepository.findById(id).orElseThrow(() -> new NotFoundException("Trip not found"));
         return assembler.toResponse(trip, actor == null ? null : actor.id());
     }
 
-    /**
-     * Creates a trip owned by the current guide (or admin).
-     *
-     * @param request validated trip data
-     * @param actor   guide or admin
-     * @return created trip
-     */
     @Transactional
     public TripResponse create(TripRequest request, AuthUser actor) {
         User guide = userRepository.findById(actor.id()).orElseThrow(() -> new NotFoundException("User not found"));
@@ -104,17 +82,6 @@ public class TripService {
         return assembler.toResponse(tripRepository.save(trip), actor.id());
     }
 
-    /**
-     * Updates the actor's own trip. Capacity cannot drop below the confirmed count (R8);
-     * raising it promotes people from the waitlist.
-     *
-     * @param id      trip id
-     * @param request validated data
-     * @param actor   current user
-     * @return updated trip
-     * @throws ForbiddenException when the actor does not own the trip
-     * @throws ConflictException  when the new capacity is below the confirmed count
-     */
     @Transactional
     public TripResponse update(Long id, TripRequest request, AuthUser actor) {
         Trip trip = tripRepository.findByIdForUpdate(id).orElseThrow(() -> new NotFoundException("Trip not found"));
@@ -133,12 +100,6 @@ public class TripService {
         return assembler.toResponse(trip, actor.id());
     }
 
-    /**
-     * Deletes a trip (registrations cascade). Allowed for the owner and for admins.
-     *
-     * @param id    trip id
-     * @param actor current user
-     */
     @Transactional
     public void delete(Long id, AuthUser actor) {
         Trip trip = tripRepository.findById(id).orElseThrow(() -> new NotFoundException("Trip not found"));

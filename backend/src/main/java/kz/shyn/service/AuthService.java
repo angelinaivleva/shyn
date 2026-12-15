@@ -16,7 +16,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Registration, login and "who am I". Issues JWTs through {@link JwtService}. */
 @Service
 public class AuthService {
     private final UserRepository userRepository;
@@ -34,13 +33,6 @@ public class AuthService {
         this.timeService = timeService;
     }
 
-    /**
-     * Creates a new account. The role is always HIKER; only an admin can promote users.
-     *
-     * @param request validated sign-up data
-     * @return token and user
-     * @throws ConflictException when the email is already registered
-     */
     @Transactional
     public AuthResponse register(RegisterRequest request) {
         String email = request.email().toLowerCase();
@@ -52,14 +44,6 @@ public class AuthService {
         return new AuthResponse(jwtService.generateToken(user), userMapper.toResponse(user));
     }
 
-    /**
-     * Checks credentials. Unknown email and wrong password give the same message so
-     * attackers cannot discover which emails exist. Blocked users are rejected (R7).
-     *
-     * @param request email and password
-     * @return token and user
-     * @throws UnauthorizedException on bad credentials or a blocked account
-     */
     @Transactional(readOnly = true)
     public AuthResponse login(LoginRequest request) {
         User user = userRepository.findByEmailIgnoreCase(request.email())
@@ -71,10 +55,6 @@ public class AuthService {
         return new AuthResponse(jwtService.generateToken(user), userMapper.toResponse(user));
     }
 
-    /**
-     * @param userId id from the authenticated principal
-     * @return current user profile
-     */
     @Transactional(readOnly = true)
     public UserResponse me(Long userId) {
         return userRepository.findById(userId).map(userMapper::toResponse)

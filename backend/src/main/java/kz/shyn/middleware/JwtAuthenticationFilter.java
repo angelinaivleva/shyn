@@ -16,12 +16,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Middleware that turns "Authorization: Bearer &lt;jwt&gt;" into an authenticated SecurityContext.
- * The user is re-read from the database on every request, so a role change or a block takes
- * effect immediately even for tokens issued earlier (rule R7). An invalid token simply leaves
- * the request anonymous; Spring Security then answers 401 for protected endpoints.
- */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;

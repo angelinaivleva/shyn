@@ -13,10 +13,6 @@ import java.util.Optional;
 
 public interface TripRepository extends JpaRepository<Trip, Long>, JpaSpecificationExecutor<Trip> {
 
-    /**
-     * Loads the trip with SELECT ... FOR UPDATE. Every join/leave/capacity change goes through
-     * this method, so concurrent transactions on the same trip are serialised (rule R9).
-     */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select t from Trip t where t.id = :id")
     Optional<Trip> findByIdForUpdate(@Param("id") Long id);

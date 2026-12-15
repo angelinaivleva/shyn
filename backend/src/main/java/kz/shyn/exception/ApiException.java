@@ -2,7 +2,6 @@ package kz.shyn.exception;
 
 import org.springframework.http.HttpStatus;
 
-/** Base class for business errors that map directly to an HTTP status. */
 public class ApiException extends RuntimeException {
     private final HttpStatus status;
 

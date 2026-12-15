@@ -42,7 +42,6 @@ public class Trip {
     @Column(name = "meeting_point", length = 200)
     private String meetingPoint;
 
-    /** Comma-separated altitudes in metres, e.g. "1800,2100,2500". */
     @Column(name = "elevation_profile", length = 400)
     private String elevationProfile;
 

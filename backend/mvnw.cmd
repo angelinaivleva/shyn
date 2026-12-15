@@ -1,5 +1,3 @@
-@REM Minimal Maven Wrapper for Windows (cmd / PowerShell): downloads the pinned
-@REM Maven distribution into %USERPROFILE%\.m2\wrapper and runs it.
 @echo off
 setlocal
 set "BASEDIR=%~dp0"

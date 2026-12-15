@@ -15,10 +15,6 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-/**
- * Turns Trip entities into TripResponse DTOs, adding confirmed/waitlist counts and the
- * current user's own status. Counts for a whole page are loaded with two grouped queries.
- */
 @Service
 public class TripResponseAssembler {
     private final RegistrationRepository registrationRepository;
@@ -31,13 +27,6 @@ public class TripResponseAssembler {
         this.timeService = timeService;
     }
 
-    /**
-     * Builds responses for a list of trips.
-     *
-     * @param trips  trips to convert, order is preserved
-     * @param userId current user id, or null for anonymous requests
-     * @return DTOs with counts and personal status
-     */
     public List<TripResponse> toResponses(List<Trip> trips, Long userId) {
         if (trips.isEmpty()) {
             return List.of();
@@ -65,14 +54,10 @@ public class TripResponseAssembler {
         }).toList();
     }
 
-    /** Convenience for a single trip. */
     public TripResponse toResponse(Trip trip, Long userId) {
         return toResponses(List.of(trip), userId).get(0);
     }
 
-    /**
-     * 1-based FIFO position in the waitlist, or null when the registration is not waitlisted.
-     */
     public Long waitlistPosition(Registration registration) {
         if (registration.getStatus() != RegistrationStatus.WAITLISTED) {
             return null;

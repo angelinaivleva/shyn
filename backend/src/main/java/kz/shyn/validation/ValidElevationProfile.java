@@ -5,7 +5,6 @@ import jakarta.validation.Payload;
 
 import java.lang.annotation.*;
 
-/** Optional comma-separated list of 2-40 integer altitudes between 0 and 8000 metres. */
 @Documented
 @Constraint(validatedBy = ValidElevationProfileValidator.class)
 @Target({ElementType.FIELD, ElementType.PARAMETER, ElementType.RECORD_COMPONENT})

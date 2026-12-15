@@ -1,6 +1,3 @@
-# Full stack: PostgreSQL + Spring Boot backend + React/Nginx frontend.
-# Usage: docker compose -f docker-compose.full.yml up --build
-# Then open http://localhost:8081
 services:
   db:
     image: postgres:16-alpine

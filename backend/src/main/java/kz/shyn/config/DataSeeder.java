@@ -18,11 +18,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 
-/**
- * Idempotent demo data. Users are created with the application's own PasswordEncoder, so the
- * evaluation logins always work. Trip dates are relative to "today" so upcoming trips stay
- * upcoming. Runs only when the admin account does not exist yet. All people are fictional.
- */
 @Component
 @ConditionalOnProperty(name = "app.seed.enabled", havingValue = "true", matchIfMissing = true)
 public class DataSeeder implements ApplicationRunner {
@@ -143,7 +138,6 @@ public class DataSeeder implements ApplicationRunner {
         return trips.save(t);
     }
 
-    /** Registrations get increasing timestamps so the waitlist order is deterministic. */
     private void seed(User user, Trip trip, RegistrationStatus status, int order) {
         registrations.save(new Registration(user, trip, status, time.now().minusSeconds(3600L * (100 - order))));
     }

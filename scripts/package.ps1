@@ -1,5 +1,3 @@
-# Creates shyn-submission.zip at the repo root, without build output,
-# dependencies, secrets (.env) or VCS data. PowerShell 5+; works from any directory.
 $ErrorActionPreference = 'Stop'
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
